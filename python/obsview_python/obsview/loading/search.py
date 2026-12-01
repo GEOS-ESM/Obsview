@@ -45,7 +45,11 @@ def _ods_candidate_file(base_path: str, expid: str, instrument: str,
     #Convert IODA instruments to conv
     #TODO: Make this a part of reference file
     ioda_name_to_conv = ("sondes", "satwind", "scatwind", "aircraft_temperature", 
-                      "aircraft_wind", "piball", "sfcship", "gps")
+                         "aircraft_wind", "piball", "sfcship",
+                         "cosmic-2-e1","cosmic-2-e2","cosmic-2-e3",
+                         "cosmic-2-e4","cosmic-2-e5","cosmic-2-e6",
+                         "kompsat-5","gps","paz","spire",
+                         "metop-a","metop-b","metop-c")
 
     if instrument in ioda_name_to_conv:        
         instrument = "conv"

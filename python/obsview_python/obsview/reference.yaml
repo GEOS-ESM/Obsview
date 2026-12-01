@@ -37,7 +37,21 @@ instruments:
   scatwind: {title: "Scatterometer Wind", obtype: conventional}
   
   # GPS Radio Occultation
-  gps: {title: "GPS Radio Occultation", obtype: gps}
+# cosmic-2: {title: "Spire Radio Occultation", obtype: gps}
+  cosmic-2-e1: {title: "COSMIC-2 Radio Occultation", obtype: gps}
+  cosmic-2-e2: {title: "COSMIC-2 Radio Occultation", obtype: gps}
+  cosmic-2-e3: {title: "COSMIC-2 Radio Occultation", obtype: gps}
+  cosmic-2-e4: {title: "COSMIC-2 Radio Occultation", obtype: gps}
+  cosmic-2-e5: {title: "COSMIC-2 Radio Occultation", obtype: gps}
+  cosmic-2-e6: {title: "COSMIC-2 Radio Occultation", obtype: gps}
+# gps: {title: "GPS Radio Occultation", obtype: gps}
+  kompsat-5: {title: "Paz Radio Occultation", obtype: gps}
+  gps_metop-a: {title: "Metop-A Radio Occultation", obtype: gps}
+  gps_metop-b: {title: "Metop-B Radio Occultation", obtype: gps}
+  gps_metop-c: {title: "Metop-C Radio Occultation", obtype: gps}
+  paz: {title: "Paz Radio Occultation", obtype: gps}
+  planet-iq: {title: "Spire Radio Occultation", obtype: gps}
+  spire: {title: "Spire Radio Occultation", obtype: gps}
   
   # AIRS
   airs_aqua: {title: "AIRS Aqua", obtype: radiance}
@@ -147,7 +161,22 @@ observations:
   - {instrument: scatwind, varname: windVector, kx: 280, level_type: surface, levels: null}
   
   # GPS RO
-  - {instrument: gps, varname: bendingAngle, kx: 3, level_type: pressure, levels: extended_pressure}
+# - {instrument: cosmic-2, varname: bendingAngle, kx: [750,751,752,753,754,755], level_type: pressure, levels: extended_pressure}
+  - {instrument: cosmic-2-e1, varname: bendingAngle, kx: 750, level_type: pressure, levels: extended_pressure}
+  - {instrument: cosmic-2-e2, varname: bendingAngle, kx: 751, level_type: pressure, levels: extended_pressure}
+  - {instrument: cosmic-2-e3, varname: bendingAngle, kx: 752, level_type: pressure, levels: extended_pressure}
+  - {instrument: cosmic-2-e4, varname: bendingAngle, kx: 753, level_type: pressure, levels: extended_pressure}
+  - {instrument: cosmic-2-e5, varname: bendingAngle, kx: 754, level_type: pressure, levels: extended_pressure}
+  - {instrument: cosmic-2-e6, varname: bendingAngle, kx: 755, level_type: pressure, levels: extended_pressure}
+# - {instrument: gps, varname: bendingAngle, kx: [3,4,5,44,267,269,750,751,752,753,754,755,825],
+#              , level_type: pressure, levels: extended_pressure}
+  - {instrument: kompsat-5, varname: bendingAngle, kx: 825, level_type: pressure, levels: extended_pressure}
+  - {instrument: gps_metop-a, varname: bendingAngle, kx: 4, level_type: pressure, levels: extended_pressure}
+  - {instrument: gps_metop-b, varname: bendingAngle, kx: 3, level_type: pressure, levels: extended_pressure}
+  - {instrument: gps_metop-c, varname: bendingAngle, kx: 5, level_type: pressure, levels: extended_pressure}
+  - {instrument: paz, varname: bendingAngle, kx: 44, level_type: pressure, levels: extended_pressure}
+  - {instrument: planet-iq, varname: bendingAngle, kx: 267, level_type: pressure, levels: extended_pressure}
+  - {instrument: spire, varname: bendingAngle, kx: 269, level_type: pressure, levels: extended_pressure}
   
   # AIRS
   - {instrument: airs_aqua, varname: brightnessTemperature, kx: 49, level_type: channel, levels: "1-281"}
