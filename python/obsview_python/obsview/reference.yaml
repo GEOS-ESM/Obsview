@@ -133,7 +133,7 @@ observations:
   - {instrument: pibal, varname: windVector, kx: 221, level_type: pressure, levels: default_pressure}
   
   # Surface observations
-  - {instrument: sfc, varname: airTemperature, kx: 180, level_type: surface, levels: null}
+  - {instrument: sfc, varname: airTemperature, kx: 180, level_type: surface, levels: default_pressure}
   - {instrument: sfc, varname: specificHumidity, kx: 180, level_type: surface, levels: null}
   - {instrument: sfcship, varname: airTemperature, kx: 180, level_type: surface, levels: null}
   - {instrument: sfcship, varname: specificHumidity, kx: 180, level_type: surface, levels: null}

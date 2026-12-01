@@ -51,16 +51,10 @@ def extract_member_path(tar: tarfile.TarFile, member: tarfile.TarInfo, dest_dir:
     ...
 
 
-def _process_single_tar(
-    tar_file_path: str,
-    instrument: str,
-    varname: str,
-    kx: int,
-    starttime: Any,
-    endtime: Any,
-    obs: Observation,
-    ref: Reference
+def _process_single_tar(tar_file_path: str, instrument: str, varname: str,
+    kx: int, starttime: Any, endtime: Any, obs: Observation, ref: Reference
 ) -> Optional[Tuple[Any, Any, Any, Any]]:
+    
     # Create the reader inside the worker to avoid pickling issues
     reader = IODAReader()
     exp_name = Path(tar_file_path).name.split(".", 1)[0]

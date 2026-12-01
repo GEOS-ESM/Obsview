@@ -46,7 +46,7 @@ def plot_coverage(pass_data: BinnedData,
 
     # Bar panel is a normal axis; always shows all levels.
     ax_bar = fig.add_subplot(gs[1])
-    _coverage_count_panel(ax_bar, pass_data, fail_data)
+    _coverage_count_panel(ax_bar, pass_data, fail_data, obs)
 
     # Leave headroom for the suptitle so it doesn't overlap the map.
     plt.tight_layout(rect=[0, 0, 1, 0.96])
@@ -105,7 +105,7 @@ def _coverage_map_panel(ax, pass_data: BinnedData, fail_data: BinnedData,
     ax.legend(loc="upper right")
 
 
-def _coverage_count_panel(ax, pass_data: BinnedData, fail_data: BinnedData):
+def _coverage_count_panel(ax, pass_data: BinnedData, fail_data: BinnedData, obs: Observation):
     """
     Bottom panel: per-channel count of used (green) vs. unused (red) obs,
     drawn as side-by-side vertical bars (like radmap.py's bar chart).
@@ -117,21 +117,31 @@ def _coverage_count_panel(ax, pass_data: BinnedData, fail_data: BinnedData):
 
     x = np.arange(n_bins)
     width = 0.35
-
     ax.bar(x - width / 2, used_counts, width, label="used", color="green")
     ax.bar(x + width / 2, unused_counts, width, label="not used", color="red")
 
-    # Label ticks with true level numbers (bin_labels)
+    # Label ticks 
+    lev_type = obs.level_type
     x_ax = np.arange(len(pass_data.bin_labels))
     labels = np.int32(pass_data.bin_labels)
+    
+    if lev_type == "channel":
+         if n_bins > 22:
+            n_ticks = 22
+            step = n_bins/n_ticks
+            x_ax = np.arange(step, n_bins+step, step)
+            labels = np.int16(np.arange(step, n_bins+step, step))
+         level = "channel"
+         ax.set_xlabel("Channel")
+    if lev_type == "pressure":
+         level = "level"
+         ax.set_xlabel("Pressure (hPa)")
+
     ax.set_xticks(x_ax)
     ax.set_xticklabels(labels)
 
-    lev_type = pass_data.data.lev_type
-    if lev_type == "channel":
-         level = "channel"
-    elif lev_type == "pressure":
-         level = "level"
+    
+
     ax.set_ylabel("Count")
     ax.set_title(f"Count of used and not-used observations per {level}")
     ax.grid(True, axis="y")
