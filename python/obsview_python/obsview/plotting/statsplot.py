@@ -154,31 +154,28 @@ def _panel_sigo(binned_data, stats, lev_type):
 
 
 def _apply_level_axis(ax, pass_data: BinnedData, lev_type: str, title_base: str):
-    
+    ax.set_ylim(-0.5, len(pass_data.bin_labels) - 0.5)
 
+    y_ax = np.arange(len(pass_data.bin_labels))
+    labels = np.int16(pass_data.bin_labels)
     
-    if lev_type == "pressure":
-        ax.invert_yaxis()                 
-        ax.set_ylabel("Pressure (hPa)")
-        ax.set_title(f"{title_base} vs Pressure",  fontweight = "bold", fontsize = 10)
-    elif lev_type == "channel":
+    if lev_type == "channel":
         #Limit y axis ticks to no more than 22 labels
-        if len(pass_data.bin_labels) <= 22:
-            y_ax = np.arange(len(pass_data.bin_labels))
-            labels = np.int16(pass_data.bin_labels)
-        else: 
+        if len(pass_data.bin_labels) > 22:
             num_bins = len(pass_data.bin_labels)
             step = num_bins/20
             y_ax = np.arange(step,num_bins+step,step)
             labels = np.int16(np.arange(step,num_bins+step,step))
-            ax.set_ylabel("Channel")
-            ax.set_title(f"{title_base} vs Channel",  fontweight = "bold", fontsize = 10)
-    else:
-        raise ValueError(f"Unknown lev_type: {lev_type!r}")
+        ax.set_ylabel("Channel")
+        ax.set_title(f"{title_base} vs Channel",  fontweight = "bold", fontsize = 10)
     
     ax.set_yticks(y_ax)
     ax.set_yticklabels(labels)
-    ax.set_ylim(-0.5, len(pass_data.bin_labels) - 0.5)
+    
+    if lev_type == "pressure":               
+        ax.set_ylabel("Pressure (hPa)")
+        ax.set_title(f"{title_base} vs Pressure",  fontweight = "bold", fontsize = 10)
+        ax.invert_yaxis() 
 
     #ax.grid(True, which="major", linestyle="--", alpha=0.5)
     ax.grid(False)
