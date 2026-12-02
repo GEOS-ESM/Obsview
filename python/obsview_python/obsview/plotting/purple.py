@@ -65,12 +65,23 @@ def plot_purple(
     ax1.barh(y_pos, diff, height=0.6, color="green", edgecolor="none", align="center", alpha=0.5)
     ax1.set_ylim(0, len(ctl_bins.bin_labels) + 1)
     ax1.axvline(0, color="purple", linestyle="-", linewidth=1, alpha=0.7)
-    ax1.set_ylabel("Channel number", fontsize=12)
+    
     ax1.set_xlabel(f"Mean {var_label} difference (E - C)\n<- Improvement | Deterioration ->", fontsize=11)
 
     labels = np.int16(ctl_bins.bin_labels)
+
+    if obs.level_type == "channel":
+        num_bins = len(ctl_bins.bin_labels)
+        step = num_bins/20
+        y_pos = np.arange(step,num_bins+step,step)
+        labels = np.int16(np.arange(step,num_bins+step,step))
+        ax1.set_ylabel("Channel number", fontsize=12)
+
     ax1.set_yticks(y_pos)
     ax1.set_yticklabels(labels)
+    # Horizontal grid marks
+    for pos in y_pos:
+        ax1.axhline(pos, color="gray", linestyle=":", linewidth=0.5, alpha=0.5)
 
     if obs.level_type == "pressure":
         ax1.invert_yaxis()
@@ -100,9 +111,6 @@ def plot_purple(
     title2 = f"Comparison of mean and {stat_key}: {var_label}"
     fig.text(0.5, 0.87, title2, fontsize=12, fontweight="bold", color=style.color, ha="center")
 
-    # Horizontal grid marks
-    for pos in y_pos:
-        ax1.axhline(pos, color="gray", linestyle=":", linewidth=0.5, alpha=0.5)
 
     # Title
     data_src = ref.get_instrument_title(obs.instrument)
