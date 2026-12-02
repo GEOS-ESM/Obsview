@@ -48,8 +48,8 @@ def _ods_candidate_file(base_path: str, expid: str, instrument: str,
                          "aircraft_wind", "piball", "sfcship",
                          "cosmic-2-e1","cosmic-2-e2","cosmic-2-e3",
                          "cosmic-2-e4","cosmic-2-e5","cosmic-2-e6",
-                         "kompsat-5","gps","paz","spire",
-                         "metop-a","metop-b","metop-c")
+                         "kompsat-5","gps","paz","spire","planet-iq",
+                         "gps_metop-a","gps_metop-b","gps_metop-c")
 
     if instrument in ioda_name_to_conv:        
         instrument = "conv"
