@@ -82,11 +82,12 @@ def plot_series(ts: TimeSeriesData,
     
     title = f"Exp: {ts.pass_data[0].data.exp} | {starttime.strftime('%d%b%Y %HZ')} - {endtime.strftime('%d%b%Y %HZ')}"
     
-    if ts.pass_data[0].data.lev_type == "channel":
+    if obs.level_type == "channel":
         title2 = f"{data_src} - {data_type}: channel {channel} ({region})"
-    elif ts.pass_data[0].data.lev_type == "pressure":
+    elif obs.level_type == "pressure":
         title2 = f"{data_src} - {data_type}: level {channel} hPa ({region})"
-
+    elif obs.level_type == "surface":
+        title2 = f"{data_src} - {data_type}: level {channel} ({region})"
 
     plt.suptitle(title, fontsize=16, fontweight="bold",y = 0.98, ha="center")
     fig.text(0.5,0.91, title2, fontsize = 16, fontweight = "bold", color = "blue", ha = "center")

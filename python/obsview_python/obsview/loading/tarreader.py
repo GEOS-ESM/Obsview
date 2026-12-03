@@ -68,11 +68,11 @@ def _process_single_tar(tar_file_path: str, instrument: str, varname: str,
             nc_path = extract_member_path(tar, member, tmp)
             
             if varname != "windVector": 
-                data = reader.read(nc_path, varname, kx, ref)
+                data = reader.read(nc_path, varname, kx, obs, ref)
                 data = replace(data, exp=exp_name)
             else:                                               #Load 2 files for special case
                 wind_varnames = ("windEastward", "windNorthward")
-                u,v = (reader.read(nc_path, wind_varname, kx, ref) for wind_varname in wind_varnames)
+                u,v = (reader.read(nc_path, wind_varname, kx, obs, ref) for wind_varname in wind_varnames)
                 u = apply_filter(u, fill_val_mask(u))      
                 v = apply_filter(v, fill_val_mask(v))
                 data = combine_uv_components(u,v)

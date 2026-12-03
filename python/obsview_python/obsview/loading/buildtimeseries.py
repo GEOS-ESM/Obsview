@@ -86,10 +86,10 @@ def build_ts_from_ods(filenames, varname, kx, starttime: datetime, endtime: date
     for fname in filenames:
 
         if varname != "windVector": 
-            data = reader.read(fname, varname, kx, ref)
+            data = reader.read(fname, varname, kx, obs, ref)
         else:                                               #Load 2 files for special case
             wind_varnames = ("windEastward", "windNorthward")
-            u,v = (reader.read(fname, wind_varname, kx, ref) for wind_varname in wind_varnames)
+            u,v = (reader.read(fname, wind_varname, kx, obs, ref) for wind_varname in wind_varnames)
             data = combine_uv_components(u,v)
             ...
 

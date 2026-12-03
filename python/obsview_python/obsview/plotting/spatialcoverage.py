@@ -136,6 +136,9 @@ def _coverage_count_panel(ax, pass_data: BinnedData, fail_data: BinnedData, obs:
     if lev_type == "pressure":
          level = "level"
          ax.set_xlabel("Pressure (hPa)")
+    if lev_type == "surface":
+        level = "surface level"
+        ax.set_xlabel("Surface level")
 
     ax.set_xticks(x_ax)
     ax.set_xticklabels(labels)
