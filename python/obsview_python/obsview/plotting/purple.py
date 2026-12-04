@@ -68,24 +68,28 @@ def plot_purple(
     
     ax1.set_xlabel(f"Mean {var_label} difference (E - C)\n<- Improvement | Deterioration ->", fontsize=11)
 
+    y_ticks = np.arange(1, len(ctl_bins.bin_labels) + 1)
     labels = np.int16(ctl_bins.bin_labels)
 
     if obs.level_type == "channel":
-        num_bins = len(ctl_bins.bin_labels)
-        step = num_bins/20
-        y_pos = np.arange(step,num_bins+step,step)
-        labels = np.int16(np.arange(step,num_bins+step,step))
+        if len(ctl_bins.bin_labels) > 22:
+            num_bins = len(ctl_bins.bin_labels)
+            step = num_bins/20
+            y_ticks = np.arange(step,num_bins+step,step)
+            labels = np.int16(np.arange(step,num_bins+step,step))
         ax1.set_ylabel("Channel number", fontsize=12)
 
-    ax1.set_yticks(y_pos)
+    ax1.set_yticks(y_ticks)
     ax1.set_yticklabels(labels)
     # Horizontal grid marks
-    for pos in y_pos:
-        ax1.axhline(pos, color="gray", linestyle=":", linewidth=0.5, alpha=0.5)
+    for tick in y_ticks:
+        ax1.axhline(tick, color="gray", linestyle=":", linewidth=0.5, alpha=0.5)
 
     if obs.level_type == "pressure":
         ax1.invert_yaxis()
         ax1.set_ylabel("Pressure level (hPa)", fontsize=12)
+    if obs.level_type == "surface":
+        ax1.set_ylabel("Surface level", fontsize = 12)
 
     ax1.tick_params(axis="x", which="major", labelsize=11, labelcolor="green")
     ax1.spines["top"].set_visible(True)

@@ -29,10 +29,10 @@ def create_bins(data: ObservationData, obs: Observation, ref: Reference) -> Binn
     if obs.level_type == "channel":
         return create_channel_bins(data)
     elif obs.level_type == "pressure":
-        #Get pressure level set    
-        bins = np.array(ref.get_pressure_levels(obs))
+        bins = np.array(ref.get_pressure_levels(obs)) #Get pressure level set  
         return create_pressure_bins(data, bins)
-    raise ValueError(f"Unknown lev_type: {data.lev_type!r}")
+    elif obs.level_type == "surface":
+        return create_surface_bin(data)
 
 
 
@@ -93,3 +93,15 @@ def create_channel_bins(data: ObservationData) -> BinnedData:
         bin_labels=channels
     )
     return obj
+
+def create_surface_bin(data: ObservationData) -> BinnedData:
+    indices = np.zeros(len(data.lev), dtype=int)
+    bin_labels = np.array([1])              #Arbitrary choice (similar to matlab obsview)
+
+    obj = BinnedData(
+        data = data,
+        bin_indices=indices,
+        bin_labels=bin_labels
+    )
+    return obj
+    ...

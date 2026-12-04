@@ -37,10 +37,10 @@ experiments:
     base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/IODA files
     label: "Control"          # shown in plot legends/titles
 
-  # - id: x0054
-  #   file_type: "ods"
-  #   base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/ODS files
-  #   label: "Experiment"
+  - id: x0054
+    file_type: "ods"
+    base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/ODS files
+    label: "Experiment"
 
 # ------------------------------------------------------------
 # Analysis selection
@@ -65,9 +65,9 @@ selection:
     #   varname: windVector
     #   level: 300.0   
 
-    # - instrument: sfc
-    #   varname: airTemperature
-    #   level: 1000.0
+    # - instrument: sfcship
+    #   varname: specificHumidity
+    #   level: 1
 
     # - instrument: mls55_aura
     #   varname: ozoneProfile
@@ -82,7 +82,7 @@ selection:
 # ------------------------------------------------------------
 plots:
   statistics:   #(4 panel plot)
-    enabled: true
+    enabled: false
     time_averaged: true       # average over the whole time_range
 
   time_series:
@@ -99,7 +99,7 @@ plots:
     stat_type: "omb wo BC"
 
   comparison:
-    enabled: false
+    enabled: true
     stat_type: "rms"    #rms or std
     variable: "omb"     #omb, oma, or obs
     diff_bounds: 0.2    #x axis range for difference 

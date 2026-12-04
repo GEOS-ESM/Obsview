@@ -7,20 +7,13 @@ from netCDF4 import Dataset
 from dataclasses import replace
 from datetime import datetime, timezone
 
-from ..reference import Reference
+from ..reference import Reference, Observation
 from .observationdata import ObservationData
 from ..processing.filtering import apply_filter
 
 
 
 class ODSReader:
-
-    def _get_lev_type(self, varname: str) -> str:
-        if varname == 'brightnessTemperature':
-            lev_type = 'channel'
-        else:
-            lev_type = 'pressure'
-        return lev_type
     
     #Open NetCDF file
     def _open_file(self,filename: str) -> Dataset:
@@ -29,7 +22,7 @@ class ODSReader:
         return nc
 
     #Load variable data into Observation data class
-    def _load_variables(self, nc: Dataset) -> dict:
+    def _load_variables(self, nc: Dataset, obs: Observation) -> dict:
         raw = {
             "obs": nc.variables['obs'][:],
             "omb": nc.variables['omf'][:],
@@ -42,6 +35,7 @@ class ODSReader:
             "kx": nc.variables['kx'][:],
             "lat": nc.variables['lat'][:],
             "lon": nc.variables['lon'][:], 
+            "lev_type": obs.level_type
         }
         return raw
     
@@ -58,7 +52,6 @@ class ODSReader:
     #Flatten data, return ObservationData object
     def _flatten_data(self, raw: dict, varname: str) -> ObservationData:
         lev = raw["lev"].flatten()
-        level_type = self._get_lev_type(varname)
         obj = ObservationData(
             obs = raw["obs"].flatten(),
             omb = raw["omb"].flatten(),
@@ -77,7 +70,7 @@ class ODSReader:
             omb_no_bias = raw["omb_no_bias"].flatten(),
 
             all_lev = np.unique(lev[lev< 1.0e15]),
-            lev_type = level_type,
+            lev_type = raw["lev_type"],
             file_type = 'ods'
         )
         return obj
@@ -111,9 +104,9 @@ class ODSReader:
         ...
 
     #Main reading method to be used to load and process ODS files
-    def read(self, filename: str, varname: str, kx: int, ref: Reference) -> ObservationData:
+    def read(self, filename: str, varname: str, kx: int, obs: Observation,ref: Reference) -> ObservationData:
         nc = self._open_file(filename)
-        raw = self._load_variables(nc)
+        raw = self._load_variables(nc, obs)
         raw = self._calc_variables(raw)
         obj = self._flatten_data(raw, varname)
         kt_mask = self._kt_kx_mask(obj, varname, kx, ref)

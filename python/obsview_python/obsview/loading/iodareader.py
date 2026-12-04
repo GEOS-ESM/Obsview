@@ -4,19 +4,13 @@ from netCDF4 import Dataset
 from dataclasses import replace
 from datetime import datetime, timezone
 from .observationdata import ObservationData
-from ..reference import Reference
+from ..reference import Reference, Observation
 
 
 
 
 class IODAReader:
     
-    def _get_lev_type(self, varname: str) -> str:
-        if varname == 'brightnessTemperature':
-            lev_type = 'channel'
-        else:
-            lev_type = 'pressure'
-        return lev_type
 
     #Open NetCDF file
     def _open_file(self,filename: str) -> Dataset:
@@ -24,8 +18,8 @@ class IODAReader:
         nc.set_auto_mask(False)
         return nc
     #Load data and flatten incoming arrays
-    def _load_data(self, nc: Dataset, varname: str, kx: int, ref: Reference) -> dict: 
-        lev_type = self._get_lev_type(varname)
+    def _load_data(self, nc: Dataset, varname: str, kx: int, obs: Observation, ref: Reference) -> dict: 
+        lev_type = obs.level_type
         n_locations = np.size(nc.variables["Location"][:])
 
         raw = {
@@ -37,12 +31,13 @@ class IODAReader:
         "datetime": nc.groups["MetaData"].variables["dateTime"][:].flatten(),
         "bias": nc.groups["ObsBias0"].variables[varname][:].flatten(),
         "kx": kx,     #No better way to retrieve kx/sid for now
-        "kt": ref.get_kt_from_varname(varname)      
+        "kt": ref.get_kt_from_varname(varname),
+        "lev_type": lev_type      
         }
         
 
     #Level-type specific variables 
-        if lev_type == 'pressure':
+        if lev_type in ('pressure', 'surface'):
             raw["lev"] = nc.groups["MetaData"].variables["pressure"][:]
             raw["all_lev"] = np.unique(raw["lev"])
             raw["lat"] = nc.groups["MetaData"].variables["latitude"][:]
@@ -114,7 +109,6 @@ class IODAReader:
         return datetime.fromtimestamp(rounded_epoch, tz=timezone.utc)  
     
     def _create_data_object(self, raw: dict, fill_values: dict, varname: str) -> ObservationData:
-        level_type = self._get_lev_type(varname)
         obj = ObservationData(
             obs = raw["obs"],
             omb = raw["omb"],
@@ -131,17 +125,17 @@ class IODAReader:
             amb = raw["amb"],
             all_lev= raw["all_lev"],
             fill_values = fill_values,
-            lev_type = level_type,
+            lev_type = raw["lev_type"],
             file_type = 'ioda' 
         )
         return obj
         ...
 
     
-    def read(self, filename: str, varname: str, kx: int, ref: Reference) -> ObservationData:
+    def read(self, filename: str, varname: str, kx: int, obs: Observation, ref: Reference) -> ObservationData:
 
         nc = self._open_file(filename)
-        raw = self._load_data(nc, varname, kx, ref)
+        raw = self._load_data(nc, varname, kx, obs, ref)
         raw = self._calc_variables(raw)
         fill_values = self._load_fill_values(nc, varname)
         obj = self._create_data_object(raw, fill_values, varname)
