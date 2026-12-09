@@ -49,7 +49,7 @@ class TimeRange:
 class Target:
     instrument: str
     varname: str
-    level: int
+    level: List[int]
     
     
     

@@ -3,6 +3,7 @@ import os
 import glob
 from typing import List
 from datetime import datetime, timedelta
+from ..reference import Reference
 
 
 #Create list of all datetimes based on start and end time
@@ -25,7 +26,7 @@ def _apply_time_convention(dt: datetime, file_type: str) -> datetime:
 #find specific file matching instrument and time
 def _ods_candidate_file(base_path: str, expid: str, instrument: str,
                          dir_template: str, file_pattern: str,
-                         file_time_format: str, dt: datetime) -> List[str]:
+                         file_time_format: str, dt: datetime, ref: Reference) -> List[str]:
    
     # example ODS directory: base/Y2026/M01/D01/H00
     directory = dir_template.format(
@@ -43,11 +44,7 @@ def _ods_candidate_file(base_path: str, expid: str, instrument: str,
     time_token = dt.strftime(file_time_format)
 
     #Convert IODA instruments to conv
-    #TODO: Make this a part of reference file
-    ioda_name_to_conv = ("sondes", "satwind", "scatwind", "aircraft_temperature", 
-                      "aircraft_wind", "piball", "sfcship", "gps")
-
-    if instrument in ioda_name_to_conv:        
+    if instrument in ref.ioda_inst_to_conv:        
         instrument = "conv"
 
     pattern = file_pattern.format(expid=expid, instrument=instrument, file_time_format = time_token)
@@ -87,17 +84,17 @@ def _ioda_candidate_tar(base_path: str, expid: str,
 
 
 
-
+#TODO: Condense number of params with Config object
 def discover_ods_files(base_path: str, expid: str, instrument: str,
                        dir_template: str, file_pattern: str,
                        file_time_format: str,
-                       start: datetime, end: datetime) -> List[str]:
+                       start: datetime, end: datetime, ref: Reference) -> List[str]:
 
     files = []
     for dt in _synoptic_times(start, end):
         files.extend(_ods_candidate_file(
             base_path, expid, instrument,
-            dir_template, file_pattern, file_time_format, dt,
+            dir_template, file_pattern, file_time_format, dt,ref
         ))
     return sorted(files)
 

@@ -32,10 +32,10 @@ data:
 # Experiment locations
 # ------------------------------------------------------------
 experiments:
-  - id: j54rp1
-    file_type: "ioda"
-    base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/IODA files
-    label: "Control"          # shown in plot legends/titles
+  # - id: j54rp1
+    # file_type: "ioda"
+    # base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/IODA files
+    # label: "Control"          # shown in plot legends/titles
 
   - id: x0054
     file_type: "ods"
@@ -57,13 +57,18 @@ selection:
     #   varname: brightnessTemperature   
     #   level: 262
 
-    - instrument: atms_n20
-      varname: brightnessTemperature   
-      level: 13
+    # - instrument: atms_n20
+    #   varname: brightnessTemperature   
+    #   level: [1,13-15]
+
+    - instrument: sondes
+      varname: windVector
+      level: [300-500] 
+
 
     # - instrument: sondes
-    #   varname: windVector
-    #   level: 300.0   
+    #   varname: specificHumidity
+    #   level: 300.0     
 
     # - instrument: sfcship
     #   varname: specificHumidity
@@ -86,7 +91,7 @@ plots:
     time_averaged: true       # average over the whole time_range
 
   time_series:
-    enabled: false
+    enabled: true
     date_tick_interval_days: 2
 
   coverage_map:
@@ -99,7 +104,7 @@ plots:
     stat_type: "omb wo BC"
 
   comparison:
-    enabled: true
+    enabled: false
     stat_type: "rms"    #rms or std
     variable: "omb"     #omb, oma, or obs
     diff_bounds: 0.2    #x axis range for difference 

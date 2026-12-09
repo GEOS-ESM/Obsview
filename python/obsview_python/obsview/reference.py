@@ -33,6 +33,8 @@ class Reference:
     variables: Dict[str,Variable] = field(default_factory=dict)
     observations: List[Observation] = field(default_factory=list)
     level_sets: Dict[str,List[float]] = field(default_factory=dict)
+    ioda_inst_to_conv: List[str] = field(default_factory=list)
+
 
     def get_observation(self, instrument: str, varname: str, kx: Optional[int] = None) -> Optional[Observation]:
         for obs in self.observations:
@@ -45,6 +47,10 @@ class Reference:
          kt  = self.variables.get(varname).kt
          return kt
          ...
+    def get_obtype_from_instrument(self, instrument: str) -> str:
+         obtype = self.instruments.get(instrument).obtype
+         return obtype
+
 
     def get_pressure_levels(self, obs: Observation) -> Optional[List[float]]:
         if obs.level_type == 'pressure' and obs.levels:
@@ -63,8 +69,7 @@ class Reference:
     def get_variable_title(self, variable: str) -> str:
         var_title = self.variables.get(variable).title
         return var_title
-
-
+    
 
 
 
@@ -76,6 +81,8 @@ def load_reference(path: str) -> Reference:
     ref = Reference()
 
     ref.level_sets = data['level_sets']
+
+    ref.ioda_inst_to_conv = data['ioda_inst_to_conv']
 
     for name, attrs in data['instruments'].items():
             ref.instruments[name] = Instrument(
