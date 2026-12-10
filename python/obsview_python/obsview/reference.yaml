@@ -44,7 +44,7 @@ instruments:
   cosmic-2-e4: {title: "COSMIC-2 Radio Occultation", obtype: gps}
   cosmic-2-e5: {title: "COSMIC-2 Radio Occultation", obtype: gps}
   cosmic-2-e6: {title: "COSMIC-2 Radio Occultation", obtype: gps}
-  gps: {title: "GPS Radio Occultation", obtype: gps}
+ #gps: {title: "GPS Radio Occultation", obtype: gps}
   kompsat-5: {title: "Paz Radio Occultation", obtype: gps}
   gps_metop-a: {title: "Metop-A Radio Occultation", obtype: gps}
   gps_metop-b: {title: "Metop-B Radio Occultation", obtype: gps}
@@ -171,6 +171,7 @@ observations:
   - {instrument: gps, varname: bendingAngle, kx: 3,
                  level_type: pressure, levels: extended_pressure}
 # - {instrument: gps, varname: bendingAngle, kx: [3,4,5,44,267,269,750,751,752,753,754,755,825],
+#                level_type: pressure, levels: extended_pressure}
   - {instrument: kompsat-5, varname: bendingAngle, kx: 825, level_type: pressure, levels: extended_pressure}
   - {instrument: gps_metop-a, varname: bendingAngle, kx: 4, level_type: pressure, levels: extended_pressure}
   - {instrument: gps_metop-b, varname: bendingAngle, kx: 3, level_type: pressure, levels: extended_pressure}
