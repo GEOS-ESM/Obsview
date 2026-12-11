@@ -1,63 +1,71 @@
 # obsview_python
 
-A modular pipeline for reading observation diagnostic files and producing
-4-panel statistics plots. Reads **ODS** (`.ods`) and **IODA/JEDI** (`.nc4`)
-files and plots, per channel: observation count (used vs. unused), mean & RMS
-of O-B / O-A, Jo/p, and prescribed vs. estimated errors.
+A modular pipeline for reading data assimilation diagnostic files and producing
+various plots for monitoring purposes. This product is designed to help the GMAO 
+transition from GSI to JEDI by being able to handle both ODS(GSI) and IODA(JEDI) 
+diagnostic files. 
 
-## Running it
+## Getting started
 
-Everything currently runs from `run.py` (or `test.py`) — there is no CLI yet.
-Set the input file and options directly in the script, then:
+### Installation
+A copy of the package can be downloaded using
 
-```bash
-python run.py
+```csh
+git clone -b feature/lyubo-t/python https://github.com/GEOS-ESM/Obsview.git
 ```
 
-All CLI flags are unchanged from the original script (`--scale`,
-`--obtype`, `--var`, `--tarname`, `--satid`, `--nbins`, `--qc`, `--xGSI`,
-`--common`, `--bias`, `--fig`). Run `python run.py --help` for the full
-list.
+### Dependencies
+This package currently requires the installation of several python libraries. 
+For **discover** users, the necessary libraries can be installed by sourcing 
+g5_modules:
 
+```csh
+source ~dao_ops/GEOSadas-5_43_0/GEOSadas/install-SLES15/bin/g5_modules
+```
+Then set the correct python path(to allow for correct imports):
 
-## Pipeline
+```csh
+setenv PYTHONPATH /path/to/Obsview"
+```
 
-The code is organized as a linear pipeline. Each stage takes and returns a
-plain data object, so the readers (ODS/IODA) are interchangeable and every
-downstream stage is format-agnostic:
+*Side note:*
+There are future plans on managing package dependencies using **uv** but this
+feature is not available at this time.
 
-read → mask → filter → derive → bin → stats → plot
+### Usage
+Once the package and dependencies have been installed, navigate to the directory 
+containing run.py:
 
-1. **Read** — `ODSReader` / `IODAReader` load a file into an `ObservationData`
-   object (raw arrays plus metadata: full channel list `all_lev`, per-variable
-   `fill_values`).
-2. **Mask & filter** — build a boolean mask (`fill_val_mask`, `qc_pass_mask`,
-   `qc_fail_mask`) and apply it with `apply_filter`. Metadata like `all_lev`
-   is preserved across filtering.
-3. **Derive** — `calc_derived` computes `job`, `joa`, `esigo`, `esigb` *after*
-   filtering, so fill values never enter the math (avoids overflow).
-4. **Bin** — `create_channel_bins` sorts data by channel and builds a
-   `BinnedData` object on the full channel axis.
-5. **Stats** — `calculate_stats` returns a `StatisticsData` object
-   (per-channel counts, means, RMS, Jo/p, errors).
-6. **Plot** — `plot_stats` draws the 4-panel figure and returns the matplotlib
-   `Figure` so you can `plt.show()` or `fig.savefig(...)` it.
+```csh
+cd Obsview/python/obsview_python/
+```
 
-## Core data objects
+The program can be ran using:
 
-- `ObservationData` — per-observation arrays + metadata (`all_lev`,
-  `fill_values`).
-- `BinnedData` — data sorted by bin, plus `bin_centers`, `bin_indices`,
-  `bin_labels`, `bin_heights`.
-- `StatisticsData` — per-channel aggregated statistics.
+```csh
+python3 run.py
+```
+
+Additionally, if the user wants to specify their own config and reference files,
+they can use:
+
+```csh
+python3 run.py -c `<path/to/config>` -r `<path/to/reference>`
+```
+
+## User interface
+
+### Configuration yaml
+
+### Reference yaml
+
+## Contributing
+This package is still in its development stage so the authors ask that there are
+no pull requests at this time. Instead, if there are any issues or suggestions, 
+inquiries can be emailed to [this email](mailto:ltrayano@ndc.nasa.gov)
 
 ## Latest changes
 
-- Added an **`IODAReader`** class to read `.nc4` files into the same
-  `ObservationData` structure used by `ODSReader`, so the rest of the pipeline
-  is unchanged between formats.
-- Added **QC-fail observations** to the observation-count panel: QC-pass (used)
-  and QC-fail (unused) counts share the same channel y-tick, drawn as
-  overlapping green-over-red bars. Failed-QC data is counted for the plot only
-  and never enters the statistics.
+- Added more robust save directories and ability to select multiple channels for 
+  respective plots(i.e. time series and spatial coverage)
 

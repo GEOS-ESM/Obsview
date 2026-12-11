@@ -33,13 +33,18 @@ data:
 # ------------------------------------------------------------
 experiments:
   # - id: j54rp1
-    # file_type: "ioda"
-    # base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/IODA files
-    # label: "Control"          # shown in plot legends/titles
+  #   file_type: "ioda"
+  #   base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/IODA files
+  #   label: "Control"          
+
+  # - id: x0054
+  #   file_type: "ods"
+  #   base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/ODS files
+  #   label: "Experiment"
 
   - id: x0054
     file_type: "ods"
-    base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/ODS files
+    base_path: /discover/nobackup/projects/gmao/dadev/rtodling/archive/544
     label: "Experiment"
 
 # ------------------------------------------------------------
@@ -53,18 +58,28 @@ selection:
   domain: [global]
 
   targets:
+    - instrument: mhs_metop-b
+      varname: brightnessTemperature
+      level: [3]
+
     # - instrument: iasi_metop-b
     #   varname: brightnessTemperature   
-    #   level: 262
+    #   level: [262]
 
     # - instrument: atms_n20
     #   varname: brightnessTemperature   
     #   level: [1,13-15]
 
-    - instrument: sondes
-      varname: windVector
-      level: [300-500] 
+    # - instrument: sondes
+    #   varname: windVector
+    #   level: [5, 300-500] 
 
+    # - instrument: airs_aqua
+    #   varname: brightnessTemperature
+    #   level: [14]
+    # - instrument: gps
+    #   varname: bendingAngle
+    #   level: [10]
 
     # - instrument: sondes
     #   varname: specificHumidity
@@ -87,7 +102,7 @@ selection:
 # ------------------------------------------------------------
 plots:
   statistics:   #(4 panel plot)
-    enabled: false
+    enabled: true
     time_averaged: true       # average over the whole time_range
 
   time_series:
@@ -95,7 +110,7 @@ plots:
     date_tick_interval_days: 2
 
   coverage_map:
-    enabled: false
+    enabled: true
     projection: PlateCarree
 
   monitoring_map: 

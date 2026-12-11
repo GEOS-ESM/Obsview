@@ -136,16 +136,19 @@ def _make_enabled_plots(cfg: Config, target: Target,
     plots = cfg.plots
 
     if plots.statistics.enabled:
+        print(f"Generating statistics plot(s) for {target.instrument}")
         _dispatch_statistics(cfg, target, ag_by_exp, start, end, ref)
 
 
     if plots.coverage_map.enabled:
+        print(f"Generating spatial coverage plot(s) for {target.instrument}")
         _dispatch_coverage(cfg,target,ts_by_exp, start, end, ref)
 
     if plots.comparison.enabled:
         _dispatch_comparison(cfg, ag_by_exp, target, ref)
 
     if plots.time_series.enabled:
+        print(f"Generating time series plot(s) for {target.instrument}")
         _dispatch_time_series(cfg,target,ts_by_exp, start, end, ref)
 
     if plots.monitoring_map.enabled:
@@ -181,6 +184,7 @@ def _dispatch_time_series(cfg, target: Target, ts_by_exp, start: datetime, end: 
         bin_labels = np.asarray(ts.pass_data[0].bin_labels)
         levels_to_plot = _resolve_levels(target.level, bin_labels)
         for lev in levels_to_plot:
+            #print(f"lev: {lev}")
             level_num = np.where(ts.pass_data[0].bin_labels == lev)[0][0]+1
             fig = plot_series(ts, obs, ref, channel=lev, start=None, end=None)
             _finalize_lev(cfg, fig, "timeseries", target, exp, start, end, level_num, ref)
@@ -198,15 +202,15 @@ def _dispatch_coverage(cfg: Config,target:Target, ts_by_exp, start, end, ref: Re
     for exp in ts_by_exp:
         pass_data = ts_by_exp[exp].pass_data[0]
         fail_data = ts_by_exp[exp].fail_data[0]
-        if level == "all":
-            for lev in pass_data.bin_labels:
-                level_num = np.where(pass_data.bin_labels == lev)[0][0]+1
-                fig = plot_coverage(pass_data, fail_data, obs, ref, map_level=lev)
-                _finalize_lev(cfg, fig, "coverage", target, exp, start, end, level_num, ref)
-        else: 
-            level_num = np.where(pass_data.bin_labels == level)[0][0]+1
-            fig = plot_coverage(pass_data, fail_data, obs, ref, map_level=level)
+        bin_labels = np.asarray(pass_data.bin_labels)
+        levels_to_plot = _resolve_levels(target.level, bin_labels)
+
+        
+        for lev in levels_to_plot:
+            level_num = np.where(pass_data.bin_labels == lev)[0][0]+1
+            fig = plot_coverage(pass_data, fail_data, obs, ref, map_level=lev)
             _finalize_lev(cfg, fig, "coverage", target, exp, start, end, level_num, ref)
+
 
 def _dispatch_comparison(cfg: Config, ag_by_exp, target: Target, ref: Reference) -> None:
     #Load respective objects
