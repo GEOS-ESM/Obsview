@@ -37,15 +37,15 @@ experiments:
   #   base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/IODA files
   #   label: "Control"          
 
-  # - id: x0054
-  #   file_type: "ods"
-  #   base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/ODS files
-  #   label: "Experiment"
-
   - id: x0054
     file_type: "ods"
-    base_path: /discover/nobackup/projects/gmao/dadev/rtodling/archive/544
+    base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/ODS files
     label: "Experiment"
+
+  # - id: x0054
+  #   file_type: "ods"
+  #   base_path: /discover/nobackup/projects/gmao/dadev/rtodling/archive/544
+  #   label: "Experiment"
 
 # ------------------------------------------------------------
 # Analysis selection
@@ -58,9 +58,9 @@ selection:
   domain: [global]
 
   targets:
-    - instrument: mhs_metop-b
-      varname: brightnessTemperature
-      level: [3]
+    # - instrument: mhs_metop-b
+    #   varname: brightnessTemperature
+    #   level: [3]
 
     # - instrument: iasi_metop-b
     #   varname: brightnessTemperature   
@@ -72,14 +72,15 @@ selection:
 
     # - instrument: sondes
     #   varname: windVector
-    #   level: [5, 300-500] 
+    #   level: ["all"] 
 
     # - instrument: airs_aqua
     #   varname: brightnessTemperature
     #   level: [14]
-    # - instrument: gps
-    #   varname: bendingAngle
-    #   level: [10]
+
+    - instrument: cosmic-2-e1
+      varname: bendingAngle
+      level: [10]
 
     # - instrument: sondes
     #   varname: specificHumidity
@@ -106,13 +107,15 @@ plots:
     time_averaged: true       # average over the whole time_range
 
   time_series:
-    enabled: true
+    enabled: false
     date_tick_interval_days: 2
 
   coverage_map:
-    enabled: true
+    enabled: false
     projection: PlateCarree
+    #date_sel: [2026...]
 
+#Not available yet
   monitoring_map: 
     enabled: false
     projection: PlateCarree

@@ -81,7 +81,6 @@ def build_ts_from_ioda(filenames: List[str], varname: str, kx: int) -> TimeSerie
 def build_ts_from_ods(filenames, varname, kx, starttime: datetime, endtime: datetime, obs: Observation, ref: Reference) -> TimeSeriesData:
     reader = ODSReader()
     records = []        #List to append relevant contents of each file to
-    
 
     for fname in filenames:
 

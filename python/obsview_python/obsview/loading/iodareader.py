@@ -3,8 +3,10 @@ import numpy as np
 from netCDF4 import Dataset
 from dataclasses import replace
 from datetime import datetime, timezone
+
 from .observationdata import ObservationData
 from ..reference import Reference, Observation
+from ..processing.filtering import apply_filter
 
 
 
@@ -30,7 +32,6 @@ class IODAReader:
         "qc": nc.groups["EffectiveQC0"].variables[varname][:].flatten(),
         "datetime": nc.groups["MetaData"].variables["dateTime"][:].flatten(),
         "bias": nc.groups["ObsBias0"].variables[varname][:].flatten(),
-        "kx": kx,     #No better way to retrieve kx/sid for now
         "kt": ref.get_kt_from_varname(varname),
         "lev_type": lev_type      
         }
@@ -42,20 +43,20 @@ class IODAReader:
             raw["all_lev"] = np.unique(raw["lev"])
             raw["lat"] = nc.groups["MetaData"].variables["latitude"][:]
             raw["lon"] = nc.groups["MetaData"].variables["longitude"][:]
-            ...
+            raw["kx"] = nc.groups["MetaData"].variables["satelliteIdentifier"][:].flatten()
         elif lev_type == 'channel':
             n_channels = np.size(nc.variables["Channel"][:])
             raw["all_lev"] = nc.variables["Channel"][:].flatten()
             raw["lev"] = np.tile(nc.variables["Channel"][:],n_locations)
             raw["lat"] = np.repeat(nc.groups["MetaData"].variables["latitude"][:], n_channels)
             raw["lon"] = np.repeat(nc.groups["MetaData"].variables["longitude"][:], n_channels)
+            raw["kx"] = kx
         else:
             raise ValueError(f"Unknown lev_type: {lev_type!r}")
 
 
         return raw
         
-
         
     def _calc_variables(self, raw: dict) -> dict:
         #Calculate
@@ -131,6 +132,14 @@ class IODAReader:
         return obj
         ...
 
+    def _kx_mask(self, obj: ObservationData, kx: int) -> np.ndarray:
+        valid_mask = (obj.kx == kx)
+        return valid_mask
+    
+    def _filter_kx(self, obj: ObservationData, mask: np.ndarray) -> ObservationData:
+        obj = apply_filter(obj, mask)
+        return obj
+
     
     def read(self, filename: str, varname: str, kx: int, obs: Observation, ref: Reference) -> ObservationData:
 
@@ -142,5 +151,7 @@ class IODAReader:
         #Make datetime object
         synoptic = self._synoptic_time_from_datetimes(raw["datetime"])
         obj = replace(obj, datetime=synoptic)
+        obj = self._filter_kx(obj, self._kx_mask(obj, kx))
+        obj = replace(obj, kx = kx)
         return obj
 

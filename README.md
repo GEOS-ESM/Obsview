@@ -25,7 +25,7 @@ source ~dao_ops/GEOSadas-5_43_0/GEOSadas/install-SLES15/bin/g5_modules
 Then set the correct python path(to allow for correct imports):
 
 ```csh
-setenv PYTHONPATH /path/to/Obsview"
+setenv PYTHONPATH /path/to/Obsview
 ```
 
 *Side note:*

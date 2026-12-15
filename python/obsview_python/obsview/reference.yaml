@@ -14,82 +14,230 @@ level_sets:
   mid_trop: [250.0, 300.0, 400.0, 500.0]
   mls55_levels: [0.10, 0.16, 0.25, 0.40, 0.64, 1.01, 1.60, 2.54, 4.03, 6.39, 10.13, 16.01, 25.43, 40.33, 63.94, 101.32, 160.09, 254.33, 403.27, 639.36, 1013.25]
   ompslp_levels: [0.10, 0.15, 0.22, 0.32, 0.46, 0.68, 1.00, 1.21, 1.47, 1.78, 2.15, 2.61, 3.16, 3.83, 4.64, 5.62, 6.81, 8.25, 10.00, 12.12, 14.68, 17.78, 21.54, 26.10, 31.62, 38.31, 46.42, 56.23, 68.13, 82.54, 100.00, 121.15, 146.78, 177.83, 215.44, 261.02]
-  o3lev_aura_levels: [0.1, 0.16, 0.25, 0.4, 0.5, 0.7, 1, 1.6, 2.54, 4.03, 5, 7, 10, 20, 30, 40, 50, 70, 100, 250]
+  o3lev_aura_levels: [0.1, 0.16, 0.25, 0.4, 0.5, 0.7, 1.0, 1.6, 2.54, 4.03, 5.0, 7.0, 10.0, 20.0, 30.0, 40.0, 50.0, 70.0, 100.0, 250.0]
 
-
-#List of instruments that are in a conv file(ODS) but in separate IODA files
-ioda_inst_to_conv: ["sondes", "satwind", "scatwind", "aircraft_temperature", 
-                      "aircraft_wind", "piball", "sfcship", "gps"]
 
 
 ##############################################################################################
 instruments:
-  # Aircraft observations
-  aircraft_temperature: {title: "Aircraft Temperature", obtype: conventional}
-  aircraft_wind: {title: "Aircraft Wind", obtype: conventional}
-  
-  # Radiosonde observations
-  sondes: {title: "Radiosonde", obtype: conventional}
-  
-  # Pilot balloon
-  pibal: {title: "Pilot Balloon", obtype: conventional}
-  
-  # Surface observations
-  sfc: {title: "Surface", obtype: conventional}
-  sfcship: {title: "Surface Ship", obtype: conventional}
-  
-  # Satellite wind observations
-  satwind: {title: "Satellite Wind", obtype: conventional}
-  scatwind: {title: "Scatterometer Wind", obtype: conventional}
-  
-  # GPS Radio Occultation
-  gps: {title: "GPS Radio Occultation", obtype: gps}
-  
-  # AIRS
-  airs_aqua: {title: "AIRS Aqua", obtype: radiance}
-  
-  # AMSU-A instruments
-  amsua_metop-b: {title: "AMSU-A METOP-B", obtype: radiance}
-  amsua_metop-c: {title: "AMSU-A METOP-C", obtype: radiance}
-  
-  # ATMS instruments
-  atms_n20: {title: "ATMS NOAA-20", obtype: radiance}
-  atms_n21: {title: "ATMS NOAA-21", obtype: radiance}
-  atms_npp: {title: "ATMS NPP", obtype: radiance}
-  
-  # AVHRR instruments
-  avhrr3_metop-b: {title: "AVHRR-3 METOP-B", obtype: radiance}
-  avhrr3_metop-c: {title: "AVHRR-3 METOP-C", obtype: radiance}
-  
-  # CrIS instruments
-  cris-fsr_n20: {title: "CrIS-FSR NOAA-20", obtype: radiance}
-  cris-fsr_n21: {title: "CrIS-FSR NOAA-21", obtype: radiance}
-  
-  # GMI
-  gmi_gpm: {title: "GMI GPM", obtype: radiance}
-  
-  # IASI instruments
-  iasi_metop-b: {title: "IASI METOP-B", obtype: radiance}
-  iasi_metop-c: {title: "IASI METOP-C", obtype: radiance}
-  
-  # MHS instruments
-  mhs_metop-b: {title: "MHS METOP-B", obtype: radiance}
-  mhs_metop-c: {title: "MHS METOP-C", obtype: radiance}
-  
-  # MLS
-  mls55_aura: {title: "MLS-55 Aura", obtype: conventional}
-  
-  # OMPS instruments
-  ompslpnc_n21: {title: "OMPS-LP-NC NOAA-21", obtype: ozone}
-  ompslpnc_npp: {title: "OMPS-LP-NC NPP", obtype: ozone}
-  ompsnm_npp: {title: "OMPS-NM NPP", obtype: ozone}
-  
-  # AMSR2
-  amsr2_gcom-w1: {title: "AMSR2 GCOM-W1", obtype: radiance}
-  
-  # SSMIS
-  ssmis_f17: {title: "SSMIS F17", obtype: radiance}
+  # Conventional observations
+  aircraft_temperature:
+    title: "Aircraft Temperature"
+    obtype: conventional
+    file_loc: {ioda: aircraft_temperature, ods: conv}
 
+  aircraft_wind:
+    title: "Aircraft Wind"
+    obtype: conventional
+    file_loc: {ioda: aircraft_wind, ods: conv}
+
+  sondes:
+    title: "Radiosonde"
+    obtype: conventional
+    file_loc: {ioda: sondes, ods: conv}
+
+  pibal:
+    title: "Pilot Balloon"
+    obtype: conventional
+    file_loc: {ioda: pibal, ods: conv}
+
+  sfc:
+    title: "Surface"
+    obtype: conventional
+    file_loc: {ioda: sfc, ods: conv}
+
+  sfcship:
+    title: "Surface Ship"
+    obtype: conventional
+    file_loc: {ioda: sfcship, ods: conv}
+
+  satwind:
+    title: "Satellite Wind"
+    obtype: conventional
+    file_loc: {ioda: satwind, ods: conv}
+
+  scatwind:
+    title: "Scatterometer Wind"
+    obtype: conventional
+    file_loc: {ioda: scatwind, ods: conv}
+
+  # GPS radio occultation
+  gps:
+    title: "GPS Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  cosmic-2-e1:
+    title: "COSMIC-2-E1 Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  cosmic-2-e2:
+    title: "COSMIC-2 Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  cosmic-2-e3:
+    title: "COSMIC-2 Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  cosmic-2-e4:
+    title: "COSMIC-2 Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  cosmic-2-e5:
+    title: "COSMIC-2 Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  cosmic-2-e6:
+    title: "COSMIC-2 Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  kompsat-5:
+    title: "Paz Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  gps_metop-a:
+    title: "Metop-A Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  gps_metop-b:
+    title: "Metop-B Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  gps_metop-c:
+    title: "Metop-C Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  paz:
+    title: "Paz Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  planet-iq:
+    title: "Spire Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  spire:
+    title: "Spire Radio Occultation"
+    obtype: gps
+    file_loc: {ioda: gps, ods: conv}
+
+  # Satellite radiance instruments.
+  airs_aqua:
+    title: "AIRS Aqua"
+    obtype: radiance
+    file_loc: {ioda: airs_aqua, ods: airs_aqua}
+
+  amsua_metop-b:
+    title: "AMSU-A METOP-B"
+    obtype: radiance
+    file_loc: {ioda: amsua_metop-b, ods: amsua_metop-b}
+
+  amsua_metop-c:
+    title: "AMSU-A METOP-C"
+    obtype: radiance
+    file_loc: {ioda: amsua_metop-c, ods: amsua_metop-c}
+
+  atms_n20:
+    title: "ATMS NOAA-20"
+    obtype: radiance
+    file_loc: {ioda: atms_n20, ods: atms_n20}
+
+  atms_n21:
+    title: "ATMS NOAA-21"
+    obtype: radiance
+    file_loc: {ioda: atms_n21, ods: atms_n21}
+
+  atms_npp:
+    title: "ATMS NPP"
+    obtype: radiance
+    file_loc: {ioda: atms_npp, ods: atms_npp}
+
+  avhrr3_metop-b:
+    title: "AVHRR-3 METOP-B"
+    obtype: radiance
+    file_loc: {ioda: avhrr3_metop-b, ods: avhrr_metop-b}
+
+  avhrr3_metop-c:
+    title: "AVHRR-3 METOP-C"
+    obtype: radiance
+    file_loc: {ioda: avhrr3_metop-c, ods: avhrr_metop-c}
+
+  cris-fsr_n20:
+    title: "CrIS-FSR NOAA-20"
+    obtype: radiance
+    file_loc: {ioda: cris-fsr_n20, ods: cris-fsr_n20}
+
+  cris-fsr_n21:
+    title: "CrIS-FSR NOAA-21"
+    obtype: radiance
+    file_loc: {ioda: cris-fsr_n21, ods: cris-fsr_n21}
+
+  gmi_gpm:
+    title: "GMI GPM"
+    obtype: radiance
+    file_loc: {ioda: gmi_gpm, ods: gmi_gpm}
+
+  iasi_metop-b:
+    title: "IASI METOP-B"
+    obtype: radiance
+    file_loc: {ioda: iasi_metop-b, ods: iasi_metop-b}
+
+  iasi_metop-c:
+    title: "IASI METOP-C"
+    obtype: radiance
+    file_loc: {ioda: iasi_metop-c, ods: iasi_metop-c}
+
+  mhs_metop-b:
+    title: "MHS METOP-B"
+    obtype: radiance
+    file_loc: {ioda: mhs_metop-b, ods: mhs_metop-b}
+
+  mhs_metop-c:
+    title: "MHS METOP-C"
+    obtype: radiance
+    file_loc: {ioda: mhs_metop-c, ods: mhs_metop-c}
+
+  # Ozone instruments.
+  mls55_aura:
+    title: "MLS-55 Aura"
+    obtype: ozone
+    file_loc: {ioda: mls55_aura, ods: mls55_aura}
+
+  ompslpnc_n21:
+    title: "OMPS-LP-NC NOAA-21"
+    obtype: ozone
+    file_loc: {ioda: ompslpnc_n21, ods: ompslpnc_n21}
+
+  ompslpnc_npp:
+    title: "OMPS-LP-NC NPP"
+    obtype: ozone
+    file_loc: {ioda: ompslpnc_npp, ods: ompslpnc_npp}
+
+  ompsnm_npp:
+    title: "OMPS-NM NPP"
+    obtype: ozone
+    file_loc: {ioda: ompsnm_npp, ods: ompsnm_npp}
+
+  amsr2_gcom-w1:
+    title: "AMSR2 GCOM-W1"
+    obtype: radiance
+    file_loc: {ioda: amsr2_gcom-w1, ods: amsr2_gcom-w1}
+
+  ssmis_f17:
+    title: "SSMIS F17"
+    obtype: radiance
+    file_loc: {ioda: ssmis_f17, ods: ssmis_f17}
 
 
 
@@ -124,7 +272,7 @@ observations:
   - {instrument: aircraft_wind, varname: windEastward, kx: 210, level_type: pressure, levels: upper_trop}
   - {instrument: aircraft_wind, varname: windNorthward, kx: 210, level_type: pressure, levels: upper_trop}
   - {instrument: aircraft_wind, varname: windVector, kx: 210, level_type: pressure, levels: upper_trop}
-  
+
   # Radiosonde observations
   - {instrument: sondes, varname: airTemperature, kx: 120, level_type: pressure, levels: default_pressure}
   - {instrument: sondes, varname: virtualTemperature, kx: 120, level_type: pressure, levels: default_pressure}
@@ -132,18 +280,18 @@ observations:
   - {instrument: sondes, varname: windEastward, kx: 220, level_type: pressure, levels: default_pressure}
   - {instrument: sondes, varname: windNorthward, kx: 220, level_type: pressure, levels: default_pressure}
   - {instrument: sondes, varname: windVector, kx: 220, level_type: pressure, levels: default_pressure}
-  
-  # Pilot balloon
+
+  # Pilot balloon observations
   - {instrument: pibal, varname: windEastward, kx: 221, level_type: pressure, levels: default_pressure}
   - {instrument: pibal, varname: windNorthward, kx: 221, level_type: pressure, levels: default_pressure}
   - {instrument: pibal, varname: windVector, kx: 221, level_type: pressure, levels: default_pressure}
-  
+
   # Surface observations
   - {instrument: sfc, varname: airTemperature, kx: 180, level_type: surface, levels: default_pressure}
   - {instrument: sfc, varname: specificHumidity, kx: 180, level_type: surface, levels: null}
   - {instrument: sfcship, varname: airTemperature, kx: 180, level_type: surface, levels: null}
   - {instrument: sfcship, varname: specificHumidity, kx: 180, level_type: surface, levels: null}
-  
+
   # Satellite winds
   - {instrument: satwind, varname: windEastward, kx: 240, level_type: pressure, levels: upper_trop}
   - {instrument: satwind, varname: windNorthward, kx: 240, level_type: pressure, levels: upper_trop}
@@ -151,51 +299,52 @@ observations:
   - {instrument: scatwind, varname: windEastward, kx: 280, level_type: surface, levels: null}
   - {instrument: scatwind, varname: windNorthward, kx: 280, level_type: surface, levels: null}
   - {instrument: scatwind, varname: windVector, kx: 280, level_type: surface, levels: null}
-  
-  # GPS RO
+
+  # GPS radio occultation. Each row identifies exactly one kx.
   - {instrument: gps, varname: bendingAngle, kx: 3, level_type: pressure, levels: extended_pressure}
-  
-  # AIRS
+  - {instrument: cosmic-2-e1, varname: bendingAngle, kx: 750, level_type: pressure, levels: extended_pressure}
+  - {instrument: cosmic-2-e2, varname: bendingAngle, kx: 751, level_type: pressure, levels: extended_pressure}
+  - {instrument: cosmic-2-e3, varname: bendingAngle, kx: 752, level_type: pressure, levels: extended_pressure}
+  - {instrument: cosmic-2-e4, varname: bendingAngle, kx: 753, level_type: pressure, levels: extended_pressure}
+  - {instrument: cosmic-2-e5, varname: bendingAngle, kx: 754, level_type: pressure, levels: extended_pressure}
+  - {instrument: cosmic-2-e6, varname: bendingAngle, kx: 755, level_type: pressure, levels: extended_pressure}
+  - {instrument: kompsat-5, varname: bendingAngle, kx: 825, level_type: pressure, levels: extended_pressure}
+  - {instrument: gps_metop-a, varname: bendingAngle, kx: 4, level_type: pressure, levels: extended_pressure}
+  - {instrument: gps_metop-b, varname: bendingAngle, kx: 3, level_type: pressure, levels: extended_pressure}
+  - {instrument: gps_metop-c, varname: bendingAngle, kx: 5, level_type: pressure, levels: extended_pressure}
+  - {instrument: paz, varname: bendingAngle, kx: 44, level_type: pressure, levels: extended_pressure}
+  - {instrument: planet-iq, varname: bendingAngle, kx: 267, level_type: pressure, levels: extended_pressure}
+  - {instrument: spire, varname: bendingAngle, kx: 269, level_type: pressure, levels: extended_pressure}
+
+  # Satellite radiances
   - {instrument: airs_aqua, varname: brightnessTemperature, kx: 49, level_type: channel, levels: "1-281"}
-  
-  # AMSU-A
+
   - {instrument: amsua_metop-b, varname: brightnessTemperature, kx: 326, level_type: channel, levels: "1-15"}
   - {instrument: amsua_metop-c, varname: brightnessTemperature, kx: 327, level_type: channel, levels: "1-15"}
-  
-  # ATMS
+
   - {instrument: atms_n20, varname: brightnessTemperature, kx: 920, level_type: channel, levels: "1-22"}
   - {instrument: atms_n21, varname: brightnessTemperature, kx: 921, level_type: channel, levels: "1-22"}
   - {instrument: atms_npp, varname: brightnessTemperature, kx: 900, level_type: channel, levels: "1-22"}
-  
-  # AVHRR
+
   - {instrument: avhrr3_metop-b, varname: brightnessTemperature, kx: 626, level_type: channel, levels: "1-3"}
   - {instrument: avhrr3_metop-c, varname: brightnessTemperature, kx: 627, level_type: channel, levels: "1-3"}
-  
-  # CrIS
+
   - {instrument: cris-fsr_n20, varname: brightnessTemperature, kx: 960, level_type: channel, levels: "1-431"}
   - {instrument: cris-fsr_n21, varname: brightnessTemperature, kx: 961, level_type: channel, levels: "1-431"}
-  
-  # GMI
+
   - {instrument: gmi_gpm, varname: brightnessTemperature, kx: 706, level_type: channel, levels: "1-13"}
-  
-  # IASI
+
   - {instrument: iasi_metop-b, varname: brightnessTemperature, kx: 876, level_type: channel, levels: "1-616"}
   - {instrument: iasi_metop-c, varname: brightnessTemperature, kx: 877, level_type: channel, levels: "1-616"}
-  
-  # MHS
+
   - {instrument: mhs_metop-b, varname: brightnessTemperature, kx: 826, level_type: channel, levels: "1-5"}
   - {instrument: mhs_metop-c, varname: brightnessTemperature, kx: 827, level_type: channel, levels: "1-5"}
-  
-  # MLS
+
+  - {instrument: amsr2_gcom-w1, varname: brightnessTemperature, kx: 550, level_type: channel, levels: "1-14"}
+  - {instrument: ssmis_f17, varname: brightnessTemperature, kx: 717, level_type: channel, levels: "1-24"}
+
+  # Ozone observations
   - {instrument: mls55_aura, varname: ozoneProfile, kx: 330, level_type: pressure, levels: mls55_levels}
-  
-  # OMPS
   - {instrument: ompslpnc_n21, varname: ozoneProfile, kx: 358, level_type: pressure, levels: ompslp_levels}
   - {instrument: ompslpnc_npp, varname: ozoneProfile, kx: 337, level_type: pressure, levels: ompslp_levels}
   - {instrument: ompsnm_npp, varname: aerosolOpticalDepth, kx: 427, level_type: surface, levels: null}
-  
-  # AMSR2
-  - {instrument: amsr2_gcom-w1, varname: brightnessTemperature, kx: 550, level_type: channel, levels: "1-14"}
-  
-  # SSMIS
-  - {instrument: ssmis_f17, varname: brightnessTemperature, kx: 717, level_type: channel, levels: "1-24"}

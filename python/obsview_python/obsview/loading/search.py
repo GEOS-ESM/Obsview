@@ -43,11 +43,11 @@ def _ods_candidate_file(base_path: str, expid: str, instrument: str,
     # Filename token for this datetime, e.g. '20260101_00z'.
     time_token = dt.strftime(file_time_format)
 
-    #Convert IODA instruments to conv
-    if instrument in ref.ioda_inst_to_conv:        
-        instrument = "conv"
+    #Convert instruments to file location
+    inst = ref.get_instrument(instrument)
+    file_loc = inst.file_loc['ods']
 
-    pattern = file_pattern.format(expid=expid, instrument=instrument, file_time_format = time_token)
+    pattern = file_pattern.format(expid=expid, instrument=file_loc, file_time_format = time_token)
     
     return sorted(glob.glob(os.path.join(directory, pattern)))
 

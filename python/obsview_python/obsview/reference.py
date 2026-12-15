@@ -9,6 +9,7 @@ class Instrument:
     name: str
     title: str
     obtype: str
+    file_loc: Dict[str,str]
 
 
 @dataclass
@@ -33,7 +34,6 @@ class Reference:
     variables: Dict[str,Variable] = field(default_factory=dict)
     observations: List[Observation] = field(default_factory=list)
     level_sets: Dict[str,List[float]] = field(default_factory=dict)
-    ioda_inst_to_conv: List[str] = field(default_factory=list)
 
 
     def get_observation(self, instrument: str, varname: str, kx: Optional[int] = None) -> Optional[Observation]:
@@ -43,10 +43,16 @@ class Reference:
                     return obs
         return None
     
+    def get_instrument(self, instrument: str) -> Instrument:
+         inst = self.instruments.get(instrument)
+         return inst
+    
     def get_kt_from_varname(self, varname: str) -> int:
          kt  = self.variables.get(varname).kt
          return kt
          ...
+    
+    
     def get_obtype_from_instrument(self, instrument: str) -> str:
          obtype = self.instruments.get(instrument).obtype
          return obtype
@@ -82,13 +88,12 @@ def load_reference(path: str) -> Reference:
 
     ref.level_sets = data['level_sets']
 
-    ref.ioda_inst_to_conv = data['ioda_inst_to_conv']
-
     for name, attrs in data['instruments'].items():
             ref.instruments[name] = Instrument(
                 name=name,
                 title=attrs['title'],
-                obtype=attrs['obtype']
+                obtype=attrs['obtype'],
+                file_loc= attrs['file_loc']
             )
 
     for name, attrs in data['variables'].items():

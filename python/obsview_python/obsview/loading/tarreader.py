@@ -7,7 +7,7 @@ from pathlib import Path
 from dataclasses import replace
 from typing import List, Optional, Tuple, Any
 
-from ..reference import Reference, Observation
+from ..reference import Reference, Observation, Instrument
 from ..loading.iodareader import IODAReader
 from ..processing.windvector import combine_uv_components
 from ..processing.masking import fill_val_mask, qc_pass_mask, qc_fail_mask
@@ -59,8 +59,11 @@ def _process_single_tar(tar_file_path: str, instrument: str, varname: str,
     reader = IODAReader()
     exp_name = Path(tar_file_path).name.split(".", 1)[0]
 
+    inst = ref.get_instrument(instrument)
+    file_loc = inst.file_loc['ioda']
+
     with tarfile.open(tar_file_path, mode="r:*") as tar:
-        member = find_instrument_member(tar, instrument)
+        member = find_instrument_member(tar, file_loc)
         if member is None:
             return None
 
