@@ -5,7 +5,7 @@ import matplotlib.ticker as mticker
 from datetime import datetime
 from dataclasses import replace
 
-
+from ..config import Config
 from ..reference import Reference, Observation
 from ..processing.binning import BinnedData
 from ..stats.statisticsdata import StatisticsData
@@ -16,10 +16,11 @@ from ..stats.calc_stats import calculate_stats
 #Adjust bar height (0-1 relative to level size)
 BAR_H = 0.8
 
-def plot_stats(pass_data: BinnedData, fail_data: BinnedData, stats: StatisticsData, 
+def plot_stats(pass_data: BinnedData, fail_data: BinnedData, stats: StatisticsData, cfg: Config,
                obs: Observation, ref: Reference):
    
     lev_type = pass_data.data.lev_type
+    obtype = ref.get_obtype_from_instrument(obs.instrument)
     data_src = ref.get_instrument_title(obs.instrument)
     data_type = ref.get_variable_title(obs.varname)
 
@@ -47,13 +48,13 @@ def plot_stats(pass_data: BinnedData, fail_data: BinnedData, stats: StatisticsDa
     _panel_nobs(pass_data, fail_data, stats, lev_type)
 
     plt.subplot(2, 2, 2)
-    _panel_resstats(pass_data, stats, lev_type)
+    _panel_resstats(pass_data, stats, lev_type, cfg, obtype)
 
     plt.subplot(2, 2, 3)
     _panel_jo(pass_data, stats, lev_type)
 
     plt.subplot(2, 2, 4)
-    _panel_sigo(pass_data, stats, lev_type)
+    _panel_sigo(pass_data, stats, lev_type, cfg, obtype)
     plt.subplots_adjust(top = 0.86)
 
     return fig
@@ -79,7 +80,7 @@ def _panel_nobs(pass_data: BinnedData, fail_data: BinnedData, stats: StatisticsD
     _apply_level_axis(plt.gca(), pass_data, lev_type, "Observation Count")
     plt.tight_layout()
 
-def _panel_resstats(binned_data, stats, lev_type):
+def _panel_resstats(binned_data, stats, lev_type, cfg: Config, obtype: str):
     n_bins = len(binned_data.bin_labels)
     bar_width = BAR_H*0.8
     offsets = [0.2, -0.2, 0.2, -0.2]
@@ -103,6 +104,12 @@ def _panel_resstats(binned_data, stats, lev_type):
         labeled["rms_oma"] = True
 
     _apply_level_axis(plt.gca(), binned_data, lev_type, "Mean & RMS of Obs Residuals")
+
+    if cfg.plots.statistics.log_scale_RO:
+        if obtype == "gps":
+            ax = plt.gca()
+            ax.set_xscale('log')
+            ax.set_xlabel('(log scale)')
     plt.tight_layout()
 
 
@@ -127,7 +134,7 @@ def _panel_jo(binned_data, stats, lev_type):
     plt.tight_layout()
 
 
-def _panel_sigo(binned_data, stats, lev_type):
+def _panel_sigo(binned_data, stats, lev_type, cfg: Config, obtype: str):
     n_bins = len(binned_data.bin_labels)
     bar_width = BAR_H*0.8
     offsets = [0.2, 0, -0.2]
@@ -148,8 +155,14 @@ def _panel_sigo(binned_data, stats, lev_type):
         labeled["esigb"] = True
 
     _apply_level_axis(plt.gca(),binned_data, lev_type, "Prescribed & Estimated Errors")
+    if cfg.plots.statistics.log_scale_RO:
+        if obtype == "gps":
+            ax = plt.gca()
+            ax.set_xscale('log')
+            ax.set_xlabel('(log scale)')
+
     plt.tight_layout()
-    plt.ticklabel_format(axis="x", style="sci", scilimits=(0, 10))
+    #plt.ticklabel_format(axis="x", style="sci", scilimits=(0, 10))
 
 
 

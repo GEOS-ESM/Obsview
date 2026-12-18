@@ -52,8 +52,8 @@ experiments:
 # ------------------------------------------------------------
 selection:
   time_range:
-    start: "2026-01-01 06"
-    end:   "2026-01-01 18"
+    start: "2025-12-31 00"
+    end:   "2026-01-01 00"
     
   domain: [global]
 
@@ -78,9 +78,9 @@ selection:
     #   varname: brightnessTemperature
     #   level: [14]
 
-    # - instrument: cosmic-2-e1
-    #   varname: bendingAngle
-    #   level: [0.24, 0.5, 10]
+    - instrument: cosmic-2-e1
+      varname: bendingAngle
+      level: [0.5]
 
     # - instrument: sondes
     #   varname: specificHumidity
@@ -103,17 +103,18 @@ selection:
 # ------------------------------------------------------------
 plots:
   statistics:   #(4 panel plot)
-    enabled: true
+    enabled: false
     time_averaged: true       # average over the whole time_range
+    log_scale_RO: true    #If enabled, x axis will be log scale for RO data (only for residuals/sigo panels)
 
   time_series:
-    enabled: false
-    date_tick_interval_days: 2
+    enabled: true
+    num_date_ticks: 16
 
   coverage_map:
-    enabled: true
+    enabled: false
     projection: PlateCarree
-    #date_sel: [2026...]
+    date_sel: [2026-01-01 12]   #Expected format: "YYYY-MM-DD HH"
 
 #Not available yet
   monitoring_map: 
@@ -122,7 +123,7 @@ plots:
     stat_type: "omb wo BC"
 
   comparison:
-    enabled: true
+    enabled: false
     stat_type: "rms"    #rms or std
     variable: "omb"     #omb, oma, or obs
     diff_bounds: 0.2    #x axis range for difference 
@@ -133,7 +134,7 @@ plots:
 # Output settings
 # ------------------------------------------------------------
 output:
-  mode: show                  # 'save', 'show', or 'both'
+  mode: save                  # 'save', 'show', or 'both'
   save_directory: /Users/ltrayano/Desktop/Obsview/Test Figures/output
   format: png                 # png | pdf | svg
   dpi: 300

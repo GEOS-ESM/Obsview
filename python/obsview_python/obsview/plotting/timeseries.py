@@ -1,4 +1,5 @@
 #Module for creating the time series plot (usual time length is one month) for data averaged globally 
+import math
 import numpy as np
 from pathlib import Path
 import matplotlib.pyplot as plt
@@ -6,11 +7,36 @@ import matplotlib.dates as mdates
 import calendar
 from datetime import datetime, timezone, timedelta
 
+from ..config import Config
 from ..reference import Reference, Observation
 from ..loading.timeseriesdata import TimeSeriesData
 
 
+def _default_time_range(datetimes):
+    """
+    Compute the x-axis plotting range based on data span:
+    1. Single calendar month -> full calendar month (Day 1 00Z to Last Day 18Z).
+    2. Multi-month, < 31 days -> start at 00Z of first day, pad to +31 days at 18Z.
+    3. Multi-month, >= 31 days -> exact data start to exact data end.
+    """
+    first = min(datetimes)
+    last = max(datetimes)
 
+    # Case 1: Data falls entirely within a single calendar month (e.g., Feb 02 - Feb 10)
+    if first.year == last.year and first.month == last.month:
+        start = datetime(first.year, first.month, 1, 0, 0, tzinfo=first.tzinfo)
+        last_day = calendar.monthrange(first.year, first.month)[1]
+        end = datetime(first.year, first.month, last_day, 18, 0, tzinfo=first.tzinfo)
+        return start, end
+
+    # Case 2: Crosses month boundary, but span is less than 31 days (e.g., Dec 25 - Jan 10)
+    if (last - first) < timedelta(days=31):
+        start = datetime(first.year, first.month, first.day, 0, 0, tzinfo=first.tzinfo)
+        end = start + timedelta(days=31, hours=18)
+        return start, end
+
+    # Case 3: Multi-month span >= 31 days (e.g., Jan 01 06Z - Mar 10 18Z)
+    return first, last
 
 
 
@@ -44,6 +70,7 @@ def _channel_index(ts: TimeSeriesData, channel: int) -> int:
     return int(idx[0])
 
 def plot_series(ts: TimeSeriesData,
+                cfg: Config,
                 obs: Observation,
                 ref: Reference,
                 channel: int,
@@ -64,6 +91,7 @@ def plot_series(ts: TimeSeriesData,
     """
     ci = _channel_index(ts, channel)
     
+    tick_interval = cfg.plots.time_series.date_tick_interval_days
     data_src = ref.get_instrument_title(obs.instrument)
     data_type = ref.get_variable_title(obs.varname)
 
@@ -74,7 +102,7 @@ def plot_series(ts: TimeSeriesData,
 
     # Full time range for the x-axis (independent of how many files exist).
     if start is None or end is None:
-        default_start, default_end = _default_month_range(ts.datetimes)
+        default_start, default_end = _default_time_range(ts.datetimes)
         start = start or default_start
         end = end or default_end
 
@@ -102,9 +130,14 @@ def plot_series(ts: TimeSeriesData,
     # (sharex=True means setting one propagates to all three.)
     ax3.set_xlim(start, end)
 
-    # Sparse, readable date ticks across the full month, matching the figure
+    # Calculate dynamic tick interval to maintain ~16 ticks regardless of span
+    total_days = (end - start).days + 1
+    target_ticks = cfg.plots.time_series.num_date_ticks
+    dynamic_interval = max(tick_interval, math.ceil(total_days / target_ticks))
+
+    # Sparse, readable date ticks across the full month
     # style (odd days: 01Mar, 03Mar, ...).
-    ax3.xaxis.set_major_locator(mdates.DayLocator(bymonthday=range(1, 32, 2)))
+    ax3.xaxis.set_major_locator(mdates.DayLocator(interval = dynamic_interval))
     ax3.xaxis.set_major_formatter(mdates.DateFormatter("%d%b"))
     fig.autofmt_xdate(rotation=0, ha="center")
 

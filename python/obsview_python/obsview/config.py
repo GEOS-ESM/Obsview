@@ -67,6 +67,7 @@ class Selection:
 class StatisticsSettings:
     enabled: bool
     time_averaged: bool
+    log_scale_RO: bool
 
 
 @dataclass
@@ -82,11 +83,12 @@ class ComparisonSettings:
 class CoverageMapSettings:
     enabled: bool
     projection: str
+    date_sel: List[str]
 
 @dataclass
 class TimeSeriesSettings:
     enabled: bool
-    date_tick_interval_days: int
+    num_date_ticks: int
 
 @dataclass
 class MonitoringMapSettings:

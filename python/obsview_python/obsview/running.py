@@ -170,7 +170,7 @@ def _dispatch_statistics(cfg: Config, target: Target, ag_by_exp, start: datetime
             stats = ag_by_exp[exp][0]
             pass_data = ag_by_exp[exp][1]
             fail_data = ag_by_exp[exp][2]
-            fig = plot_stats(pass_data, fail_data, stats, obs, ref)
+            fig = plot_stats(pass_data, fail_data, stats, cfg, obs, ref)
             _finalize(cfg,fig,"stats",target,exp, start, end, ref)
         
 def _dispatch_time_series(cfg, target: Target, ts_by_exp, start: datetime, end: datetime, ref: Reference) -> None:
@@ -184,25 +184,30 @@ def _dispatch_time_series(cfg, target: Target, ts_by_exp, start: datetime, end: 
         levels_to_plot = _resolve_levels(target.level, bin_labels)
         for lev in levels_to_plot:
             lev_label = _format_level_label(lev,obs)
-            fig = plot_series(ts, obs, ref, channel=lev, start=None, end=None)
+            fig = plot_series(ts, cfg, obs, ref, channel=lev, start=None, end=None)
             _finalize(cfg, fig, "timeseries", target, exp, start, end, ref, level=lev_label)
         
                     
 
-def _dispatch_coverage(cfg: Config,target:Target, ts_by_exp, start, end, ref: Reference) -> None:
+def _dispatch_coverage(cfg: Config,target:Target, ts_by_exp: Dict[str,TimeSeriesData], start, end, ref: Reference) -> None:
     start = _dt_to_int(start)
     end = _dt_to_int(end)
     obs = ref.get_observation(target.instrument, target.varname)
-
+    date_sel = [_parse_time(dt) for dt in cfg.plots.coverage_map.date_sel]
+    #Loop through experiments
     for exp in ts_by_exp:
-        pass_data = ts_by_exp[exp].pass_data[0]
-        fail_data = ts_by_exp[exp].fail_data[0]
-        bin_labels = np.asarray(pass_data.bin_labels)
-        levels_to_plot = _resolve_levels(target.level, bin_labels)
-        for lev in levels_to_plot:
-            lev_label = _format_level_label(lev,obs)
-            fig = plot_coverage(pass_data, fail_data, obs, ref, map_level=lev)
-            _finalize(cfg, fig, "coverage", target, exp, start, end, ref, level=lev_label)
+        ts = ts_by_exp[exp]
+        #Loop through dates specified in coverage map settings
+        for datetime in date_sel:
+            pass_data = ts.pass_data[ts.datetimes.index(datetime)]
+            fail_data = ts.pass_data[ts.datetimes.index(datetime)]
+            bin_labels = np.asarray(pass_data.bin_labels)
+            levels_to_plot = _resolve_levels(target.level, bin_labels)
+            #Loop through levels in specified in target selection
+            for lev in levels_to_plot:
+                lev_label = _format_level_label(lev,obs)
+                fig = plot_coverage(pass_data, fail_data, obs, ref, map_level=lev)
+                _finalize(cfg, fig, "coverage", target, exp, start, end, ref, level=lev_label)
 
 
 def _dispatch_comparison(cfg: Config, ag_by_exp, target: Target, ref: Reference) -> None:
