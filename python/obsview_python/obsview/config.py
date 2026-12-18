@@ -113,6 +113,7 @@ class Output:
     dpi: int
     filename_template: str
     filename_lev_template: str
+    filename_comp_template: str
 
 
 

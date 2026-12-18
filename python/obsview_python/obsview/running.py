@@ -145,6 +145,7 @@ def _make_enabled_plots(cfg: Config, target: Target,
         _dispatch_coverage(cfg,target,ts_by_exp, start, end, ref)
 
     if plots.comparison.enabled:
+        print(f"Generating comparison plot(s) for {target.instrument}")
         _dispatch_comparison(cfg, ag_by_exp, target, ref)
 
     if plots.time_series.enabled:
@@ -173,10 +174,8 @@ def _dispatch_statistics(cfg: Config, target: Target, ag_by_exp, start: datetime
             _finalize(cfg,fig,"stats",target,exp, start, end, ref)
         
 def _dispatch_time_series(cfg, target: Target, ts_by_exp, start: datetime, end: datetime, ref: Reference) -> None:
-    level = target.level
     start = _dt_to_int(start)
     end = _dt_to_int(end)
-
     obs = ref.get_observation(target.instrument, target.varname)
 
     for exp in ts_by_exp:
@@ -184,39 +183,36 @@ def _dispatch_time_series(cfg, target: Target, ts_by_exp, start: datetime, end: 
         bin_labels = np.asarray(ts.pass_data[0].bin_labels)
         levels_to_plot = _resolve_levels(target.level, bin_labels)
         for lev in levels_to_plot:
-            #print(f"lev: {lev}")
-            level_num = np.where(ts.pass_data[0].bin_labels == lev)[0][0]+1
+            lev_label = _format_level_label(lev,obs)
             fig = plot_series(ts, obs, ref, channel=lev, start=None, end=None)
-            _finalize_lev(cfg, fig, "timeseries", target, exp, start, end, level_num, ref)
+            _finalize(cfg, fig, "timeseries", target, exp, start, end, ref, level=lev_label)
         
                     
 
 def _dispatch_coverage(cfg: Config,target:Target, ts_by_exp, start, end, ref: Reference) -> None:
-    level = target.level
     start = _dt_to_int(start)
     end = _dt_to_int(end)
-
     obs = ref.get_observation(target.instrument, target.varname)
-
 
     for exp in ts_by_exp:
         pass_data = ts_by_exp[exp].pass_data[0]
         fail_data = ts_by_exp[exp].fail_data[0]
         bin_labels = np.asarray(pass_data.bin_labels)
         levels_to_plot = _resolve_levels(target.level, bin_labels)
-
-        
         for lev in levels_to_plot:
-            level_num = np.where(pass_data.bin_labels == lev)[0][0]+1
+            lev_label = _format_level_label(lev,obs)
             fig = plot_coverage(pass_data, fail_data, obs, ref, map_level=lev)
-            _finalize_lev(cfg, fig, "coverage", target, exp, start, end, level_num, ref)
+            _finalize(cfg, fig, "coverage", target, exp, start, end, ref, level=lev_label)
 
 
 def _dispatch_comparison(cfg: Config, ag_by_exp, target: Target, ref: Reference) -> None:
+    start = _dt_to_int(_parse_time(cfg.selection.time_range.start))
+    end = _dt_to_int(_parse_time(cfg.selection.time_range.end))
     #Load respective objects
     stat_type = cfg.plots.comparison.stat_type
     plot_var = cfg.plots.comparison.variable
 
+    #TODO: Add ability for user to specify ctl and exp inside config
     iter_values = iter(ag_by_exp.values())
     ctl_values = next(iter_values)
     ctl_stats = ctl_values[0]
@@ -224,26 +220,13 @@ def _dispatch_comparison(cfg: Config, ag_by_exp, target: Target, ref: Reference)
     exp_stats = next(iter_values)[0]
     obs = ref.get_observation(target.instrument, target.varname)
 
-    #Make plot
+    ctl = list(ag_by_exp)[0]
+    exp = list(ag_by_exp)[1]
+
     fig = plot_purple(ctl_bins,ctl_stats,exp_stats, stat_type, plot_var, cfg, obs, ref)
+    _finalize(cfg,fig,"comparison",target,exp,start,end,ref,ctl=ctl)
 
-    #Output section
-    out = cfg.output
-    mode = out.mode
-    obtype = ref.get_obtype_from_instrument(target.instrument)
-
-    start = _dt_to_int(_parse_time(cfg.selection.time_range.start))
-    end = _dt_to_int(_parse_time(cfg.selection.time_range.end))
-    if mode in ("save", "both"):
-        save_dir = f"{out.save_directory}/{obtype}/{target.varname}"
-        os.makedirs(save_dir, exist_ok=True)
-        # {ctl}.{exp}.{instrument}.{start}-{end}
-        fname = f"{cfg.experiments[0].id}.{cfg.experiments[1].id}.{target.instrument}.{start}-{end}"
-        path = os.path.join(save_dir, f"{fname}.{out.format}")
-        fig.savefig(path, dpi=out.dpi, bbox_inches="tight")
-    if mode in ("show", "both"):
-        plt.show()
-    plt.close(fig)
+    
 
 def _dispatch_monitoring(cfg: Config, ref: Reference) -> None:
     ...
@@ -264,21 +247,38 @@ def _resolve_levels(level_spec: List[Any], bin_labels: np.ndarray):
 
     return list(dict.fromkeys(resolved))
 
+def _format_level_label(level: float, obs: Observation) -> str:
+    """Formats levels coming directly from bin_labels to be used in plot file names"""
+    if obs.level_type == "channel":
+        label = f"ch{int(level)}"    
+    else:
+        label = f"{float(level):g}hPa"      # ":g" -> general formatting, strips trailing zeros
+    return label
+
 # ============================================================
 # Output handling
 # ============================================================
 
-def _finalize(cfg: Config, fig, plot: str, target: Target, exp: str, start: int, end: int, ref: Reference) -> None:
+def _finalize(cfg: Config, fig, plot: str, target: Target, exp: str, start: int, end: int, ref: Reference, level = None, ctl = None) -> None:
     """Honor output settings: save, show, or both."""
     out = cfg.output
     mode = out.mode
     obtype = ref.get_obtype_from_instrument(target.instrument)
 
     if mode in ("save", "both"):
-        save_dir = f"{out.save_directory}/{obtype}/{target.varname}"
+        save_dir = f"{out.save_directory}/{obtype}/{target.varname}"        #Hardcoded directory structure for now
         os.makedirs(save_dir, exist_ok=True)
-        fname = out.filename_template.format(
-            plot=plot, instrument=target.instrument, exp=exp,start = start, end = end
+
+        #Choose appropriate template
+        if level is not None:
+            template = out.filename_lev_template
+        elif ctl is not None: 
+            template = out.filename_comp_template
+        else:
+            template = out.filename_template
+
+        fname = template.format(
+            plot=plot, instrument=target.instrument, ctl=ctl, exp=exp, start=start, end=end, level=level
         )
         path = os.path.join(save_dir, f"{fname}.{out.format}")
         fig.savefig(path, dpi=out.dpi, bbox_inches="tight")
@@ -287,28 +287,6 @@ def _finalize(cfg: Config, fig, plot: str, target: Target, exp: str, start: int,
     if mode in ("show", "both"):
         plt.show()
     plt.close(fig)
-
-#Finalize function for plots that are level specific(e.g. time series)
-def _finalize_lev(cfg: Config, fig, plot: str, target: Target, exp: str, start: int, end: int, level, ref: Reference) -> None:
-    """Honor output settings: save, show, or both."""
-    out = cfg.output
-    mode = out.mode
-    obtype = ref.get_obtype_from_instrument(target.instrument)
-
-    if mode in ("save", "both"):
-        save_dir = f"{out.save_directory}/{obtype}/{target.varname}"
-        os.makedirs(save_dir, exist_ok=True)
-        
-        fname = out.filename_lev_template.format(
-            plot=plot, instrument=target.instrument, exp=exp,start = start, end = end, level = level
-        )
-        path = os.path.join(save_dir, f"{fname}.{out.format}")
-        fig.savefig(path, dpi=out.dpi, bbox_inches="tight")
-        log.info("Saved %s", path)
-
-    if mode in ("show", "both"):
-        plt.show()
-    plt.close(fig)   
 
 
 

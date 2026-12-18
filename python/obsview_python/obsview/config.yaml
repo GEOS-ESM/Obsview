@@ -68,23 +68,23 @@ selection:
 
     # - instrument: atms_n20
     #   varname: brightnessTemperature   
-    #   level: [1,13-15]
+    #   level: [13]
 
     # - instrument: sondes
     #   varname: windVector
-    #   level: ["all"] 
+    #   level: [300] 
 
     # - instrument: airs_aqua
     #   varname: brightnessTemperature
     #   level: [14]
 
-    - instrument: cosmic-2-e1
-      varname: bendingAngle
-      level: [10]
+    # - instrument: cosmic-2-e1
+    #   varname: bendingAngle
+    #   level: [0.24, 0.5, 10]
 
     # - instrument: sondes
     #   varname: specificHumidity
-    #   level: 300.0     
+    #   level: [300.0]     
 
     # - instrument: sfcship
     #   varname: specificHumidity
@@ -111,7 +111,7 @@ plots:
     date_tick_interval_days: 2
 
   coverage_map:
-    enabled: false
+    enabled: true
     projection: PlateCarree
     #date_sel: [2026...]
 
@@ -122,7 +122,7 @@ plots:
     stat_type: "omb wo BC"
 
   comparison:
-    enabled: false
+    enabled: true
     stat_type: "rms"    #rms or std
     variable: "omb"     #omb, oma, or obs
     diff_bounds: 0.2    #x axis range for difference 
@@ -138,4 +138,5 @@ output:
   format: png                 # png | pdf | svg
   dpi: 300
   filename_template: "{exp}.{plot}.{instrument}.{start}-{end}"
-  filename_lev_template: "{exp}.{plot}.L{level}.{instrument}.{start}-{end}"
+  filename_lev_template: "{exp}.{plot}.{level}.{instrument}.{start}-{end}"
+  filename_comp_template: "{ctl}.{exp}.{plot}.{instrument}.{start}-{end}"

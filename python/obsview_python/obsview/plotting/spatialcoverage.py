@@ -123,14 +123,14 @@ def _coverage_count_panel(ax, pass_data: BinnedData, fail_data: BinnedData, obs:
     # Label ticks 
     lev_type = obs.level_type
     x_ax = np.arange(len(pass_data.bin_labels))
-    labels = np.int32(pass_data.bin_labels)
+    labels = [f"{float(val):g}" for val in pass_data.bin_labels]
     
     if lev_type == "channel":
          if n_bins > 22:
             n_ticks = 22
             step = n_bins/n_ticks
             x_ax = np.arange(step, n_bins+step, step)
-            labels = np.int16(np.arange(step, n_bins+step, step))
+            labels = [f"{float(val):g}" for val in x_ax]
          level = "channel"
          ax.set_xlabel("Channel")
     if lev_type == "pressure":

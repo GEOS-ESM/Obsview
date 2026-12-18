@@ -157,7 +157,7 @@ def _apply_level_axis(ax, pass_data: BinnedData, lev_type: str, title_base: str)
     ax.set_ylim(-0.5, len(pass_data.bin_labels) - 0.5)
 
     y_ax = np.arange(len(pass_data.bin_labels))
-    labels = np.int16(pass_data.bin_labels)
+    labels = [f"{float(val):g}" for val in pass_data.bin_labels]
     
     if lev_type == "channel":
         #Limit y axis ticks to no more than 22 labels
@@ -165,12 +165,13 @@ def _apply_level_axis(ax, pass_data: BinnedData, lev_type: str, title_base: str)
             num_bins = len(pass_data.bin_labels)
             step = num_bins/20
             y_ax = np.arange(step,num_bins+step,step)
-            labels = np.int16(np.arange(step,num_bins+step,step))
+            labels = [f"{float(val):g}" for val in y_ax]
         ax.set_ylabel("Channel")
         ax.set_title(f"{title_base} vs Channel",  fontweight = "bold", fontsize = 10)
     
     ax.set_yticks(y_ax)
     ax.set_yticklabels(labels)
+
     
     if lev_type == "pressure":               
         ax.set_ylabel("Pressure (hPa)")

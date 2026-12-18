@@ -57,6 +57,9 @@ python3 run.py -c `<path/to/config>` -r `<path/to/reference>`
 
 ### Configuration yaml
 
+Level selection: Hyphen will loop through individual levels inside range, not 
+generate stats for all levels inside range. 
+
 ### Reference yaml
 
 ## Contributing
@@ -65,6 +68,9 @@ no pull requests at this time. Instead, if there are any issues or suggestions,
 inquiries can be emailed to [this email](mailto:ltrayano@ndc.nasa.gov)
 
 ## Latest changes
+
+- Fixed errors associated with generating level labels inside plot filenames. 
+  Level labels are now true level numbers instead of arbitrary indices
 
 - Added more robust save directories and ability to select multiple channels for 
   respective plots(i.e. time series and spatial coverage)

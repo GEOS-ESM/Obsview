@@ -69,14 +69,14 @@ def plot_purple(
     ax1.set_xlabel(f"Mean {var_label} difference (E - C)\n<- Improvement | Deterioration ->", fontsize=11)
 
     y_ticks = np.arange(1, len(ctl_bins.bin_labels) + 1)
-    labels = np.int16(ctl_bins.bin_labels)
+    labels = [f"{float(val):g}" for val in ctl_bins.bin_labels]
 
     if obs.level_type == "channel":
         if len(ctl_bins.bin_labels) > 22:
             num_bins = len(ctl_bins.bin_labels)
             step = num_bins/20
             y_ticks = np.arange(step,num_bins+step,step)
-            labels = np.int16(np.arange(step,num_bins+step,step))
+            labels = [f"{float(val):g}" for val in y_ticks]
         ax1.set_ylabel("Channel number", fontsize=12)
 
     ax1.set_yticks(y_ticks)

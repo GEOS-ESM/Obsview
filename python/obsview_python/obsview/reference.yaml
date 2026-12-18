@@ -21,223 +21,56 @@ level_sets:
 ##############################################################################################
 instruments:
   # Conventional observations
-  aircraft_temperature:
-    title: "Aircraft Temperature"
-    obtype: conventional
-    file_loc: {ioda: aircraft_temperature, ods: conv}
+  aircraft_temperature: {title: "Aircraft Temperature", obtype: conventional, file_loc: {ioda: aircraft_temperature, ods: conv}}
+  aircraft_wind: {title: "Aircraft Wind", obtype: conventional, file_loc: {ioda: aircraft_wind, ods: conv}}
+  sondes: {title: "Radiosonde", obtype: conventional, file_loc: {ioda: sondes, ods: conv}}
+  pibal: {title: "Pilot Balloon", obtype: conventional, file_loc: {ioda: pibal, ods: conv}}
+  sfc: {title: "Surface", obtype: conventional, file_loc: {ioda: sfc, ods: conv}}
+  sfcship: {title: "Surface Ship", obtype: conventional, file_loc: {ioda: sfcship, ods: conv}}
+  satwind: {title: "Satellite Wind", obtype: conventional, file_loc: {ioda: satwind, ods: conv}}
+  scatwind: {title: "Scatterometer Wind", obtype: conventional, file_loc: {ioda: scatwind, ods: conv}}
 
-  aircraft_wind:
-    title: "Aircraft Wind"
-    obtype: conventional
-    file_loc: {ioda: aircraft_wind, ods: conv}
+  # GPS radio occultation. These logical instruments are contained in the
+  # common gps IODA file and conventional (conv) ODS file.
+  gps: {title: "GPS Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  cosmic-2-e1: {title: "COSMIC-2-E1 Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  cosmic-2-e2: {title: "COSMIC-2-E2 Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  cosmic-2-e3: {title: "COSMIC-2-E3 Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  cosmic-2-e4: {title: "COSMIC-2-E4 Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  cosmic-2-e5: {title: "COSMIC-2-E5 Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  cosmic-2-e6: {title: "COSMIC-2-E6 Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  kompsat-5: {title: "KOMPSAT-5 Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  gps_metop-a: {title: "Metop-A Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  gps_metop-b: {title: "Metop-B Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  gps_metop-c: {title: "Metop-C Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  paz: {title: "PAZ Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  planet-iq: {title: "PlanetIQ Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
+  spire: {title: "Spire Radio Occultation", obtype: gps, file_loc: {ioda: gps, ods: conv}}
 
-  sondes:
-    title: "Radiosonde"
-    obtype: conventional
-    file_loc: {ioda: sondes, ods: conv}
+  # Satellite radiances
+  airs_aqua: {title: "AIRS Aqua", obtype: radiance, file_loc: {ioda: airs_aqua, ods: airs_aqua}}
+  amsua_metop-b: {title: "AMSU-A METOP-B", obtype: radiance, file_loc: {ioda: amsua_metop-b, ods: amsua_metop-b}}
+  amsua_metop-c: {title: "AMSU-A METOP-C", obtype: radiance, file_loc: {ioda: amsua_metop-c, ods: amsua_metop-c}}
+  atms_n20: {title: "ATMS NOAA-20", obtype: radiance, file_loc: {ioda: atms_n20, ods: atms_n20}}
+  atms_n21: {title: "ATMS NOAA-21", obtype: radiance, file_loc: {ioda: atms_n21, ods: atms_n21}}
+  atms_npp: {title: "ATMS NPP", obtype: radiance, file_loc: {ioda: atms_npp, ods: atms_npp}}
+  avhrr3_metop-b: {title: "AVHRR-3 METOP-B", obtype: radiance, file_loc: {ioda: avhrr3_metop-b, ods: avhrr_metop-b}}
+  avhrr3_metop-c: {title: "AVHRR-3 METOP-C", obtype: radiance, file_loc: {ioda: avhrr3_metop-c, ods: avhrr_metop-c}}
+  cris-fsr_n20: {title: "CrIS-FSR NOAA-20", obtype: radiance, file_loc: {ioda: cris-fsr_n20, ods: cris-fsr_n20}}
+  cris-fsr_n21: {title: "CrIS-FSR NOAA-21", obtype: radiance, file_loc: {ioda: cris-fsr_n21, ods: cris-fsr_n21}}
+  gmi_gpm: {title: "GMI GPM", obtype: radiance, file_loc: {ioda: gmi_gpm, ods: gmi_gpm}}
+  iasi_metop-b: {title: "IASI METOP-B", obtype: radiance, file_loc: {ioda: iasi_metop-b, ods: iasi_metop-b}}
+  iasi_metop-c: {title: "IASI METOP-C", obtype: radiance, file_loc: {ioda: iasi_metop-c, ods: iasi_metop-c}}
+  mhs_metop-b: {title: "MHS METOP-B", obtype: radiance, file_loc: {ioda: mhs_metop-b, ods: mhs_metop-b}}
+  mhs_metop-c: {title: "MHS METOP-C", obtype: radiance, file_loc: {ioda: mhs_metop-c, ods: mhs_metop-c}}
+  amsr2_gcom-w1: {title: "AMSR2 GCOM-W1", obtype: radiance, file_loc: {ioda: amsr2_gcom-w1, ods: amsr2_gcom-w1}}
+  ssmis_f17: {title: "SSMIS F17", obtype: radiance, file_loc: {ioda: ssmis_f17, ods: ssmis_f17}}
 
-  pibal:
-    title: "Pilot Balloon"
-    obtype: conventional
-    file_loc: {ioda: pibal, ods: conv}
-
-  sfc:
-    title: "Surface"
-    obtype: conventional
-    file_loc: {ioda: sfc, ods: conv}
-
-  sfcship:
-    title: "Surface Ship"
-    obtype: conventional
-    file_loc: {ioda: sfcship, ods: conv}
-
-  satwind:
-    title: "Satellite Wind"
-    obtype: conventional
-    file_loc: {ioda: satwind, ods: conv}
-
-  scatwind:
-    title: "Scatterometer Wind"
-    obtype: conventional
-    file_loc: {ioda: scatwind, ods: conv}
-
-  # GPS radio occultation
-  gps:
-    title: "GPS Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  cosmic-2-e1:
-    title: "COSMIC-2-E1 Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  cosmic-2-e2:
-    title: "COSMIC-2 Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  cosmic-2-e3:
-    title: "COSMIC-2 Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  cosmic-2-e4:
-    title: "COSMIC-2 Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  cosmic-2-e5:
-    title: "COSMIC-2 Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  cosmic-2-e6:
-    title: "COSMIC-2 Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  kompsat-5:
-    title: "Paz Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  gps_metop-a:
-    title: "Metop-A Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  gps_metop-b:
-    title: "Metop-B Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  gps_metop-c:
-    title: "Metop-C Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  paz:
-    title: "Paz Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  planet-iq:
-    title: "Spire Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  spire:
-    title: "Spire Radio Occultation"
-    obtype: gps
-    file_loc: {ioda: gps, ods: conv}
-
-  # Satellite radiance instruments.
-  airs_aqua:
-    title: "AIRS Aqua"
-    obtype: radiance
-    file_loc: {ioda: airs_aqua, ods: airs_aqua}
-
-  amsua_metop-b:
-    title: "AMSU-A METOP-B"
-    obtype: radiance
-    file_loc: {ioda: amsua_metop-b, ods: amsua_metop-b}
-
-  amsua_metop-c:
-    title: "AMSU-A METOP-C"
-    obtype: radiance
-    file_loc: {ioda: amsua_metop-c, ods: amsua_metop-c}
-
-  atms_n20:
-    title: "ATMS NOAA-20"
-    obtype: radiance
-    file_loc: {ioda: atms_n20, ods: atms_n20}
-
-  atms_n21:
-    title: "ATMS NOAA-21"
-    obtype: radiance
-    file_loc: {ioda: atms_n21, ods: atms_n21}
-
-  atms_npp:
-    title: "ATMS NPP"
-    obtype: radiance
-    file_loc: {ioda: atms_npp, ods: atms_npp}
-
-  avhrr3_metop-b:
-    title: "AVHRR-3 METOP-B"
-    obtype: radiance
-    file_loc: {ioda: avhrr3_metop-b, ods: avhrr_metop-b}
-
-  avhrr3_metop-c:
-    title: "AVHRR-3 METOP-C"
-    obtype: radiance
-    file_loc: {ioda: avhrr3_metop-c, ods: avhrr_metop-c}
-
-  cris-fsr_n20:
-    title: "CrIS-FSR NOAA-20"
-    obtype: radiance
-    file_loc: {ioda: cris-fsr_n20, ods: cris-fsr_n20}
-
-  cris-fsr_n21:
-    title: "CrIS-FSR NOAA-21"
-    obtype: radiance
-    file_loc: {ioda: cris-fsr_n21, ods: cris-fsr_n21}
-
-  gmi_gpm:
-    title: "GMI GPM"
-    obtype: radiance
-    file_loc: {ioda: gmi_gpm, ods: gmi_gpm}
-
-  iasi_metop-b:
-    title: "IASI METOP-B"
-    obtype: radiance
-    file_loc: {ioda: iasi_metop-b, ods: iasi_metop-b}
-
-  iasi_metop-c:
-    title: "IASI METOP-C"
-    obtype: radiance
-    file_loc: {ioda: iasi_metop-c, ods: iasi_metop-c}
-
-  mhs_metop-b:
-    title: "MHS METOP-B"
-    obtype: radiance
-    file_loc: {ioda: mhs_metop-b, ods: mhs_metop-b}
-
-  mhs_metop-c:
-    title: "MHS METOP-C"
-    obtype: radiance
-    file_loc: {ioda: mhs_metop-c, ods: mhs_metop-c}
-
-  # Ozone instruments.
-  mls55_aura:
-    title: "MLS-55 Aura"
-    obtype: ozone
-    file_loc: {ioda: mls55_aura, ods: mls55_aura}
-
-  ompslpnc_n21:
-    title: "OMPS-LP-NC NOAA-21"
-    obtype: ozone
-    file_loc: {ioda: ompslpnc_n21, ods: ompslpnc_n21}
-
-  ompslpnc_npp:
-    title: "OMPS-LP-NC NPP"
-    obtype: ozone
-    file_loc: {ioda: ompslpnc_npp, ods: ompslpnc_npp}
-
-  ompsnm_npp:
-    title: "OMPS-NM NPP"
-    obtype: ozone
-    file_loc: {ioda: ompsnm_npp, ods: ompsnm_npp}
-
-  amsr2_gcom-w1:
-    title: "AMSR2 GCOM-W1"
-    obtype: radiance
-    file_loc: {ioda: amsr2_gcom-w1, ods: amsr2_gcom-w1}
-
-  ssmis_f17:
-    title: "SSMIS F17"
-    obtype: radiance
-    file_loc: {ioda: ssmis_f17, ods: ssmis_f17}
+  # Ozone observations
+  mls55_aura: {title: "MLS-55 Aura", obtype: ozone, file_loc: {ioda: mls55_aura, ods: mls55_aura}}
+  ompslpnc_n21: {title: "OMPS-LP-NC NOAA-21", obtype: ozone, file_loc: {ioda: ompslpnc_n21, ods: ompslpnc_n21}}
+  ompslpnc_npp: {title: "OMPS-LP-NC NPP", obtype: ozone, file_loc: {ioda: ompslpnc_npp, ods: ompslpnc_npp}}
+  ompsnm_npp: {title: "OMPS-NM NPP", obtype: ozone, file_loc: {ioda: ompsnm_npp, ods: ompsnm_npp}}
 
 
 
@@ -279,7 +112,7 @@ observations:
   - {instrument: sondes, varname: specificHumidity, kx: 120, level_type: pressure, levels: lower_trop}
   - {instrument: sondes, varname: windEastward, kx: 220, level_type: pressure, levels: default_pressure}
   - {instrument: sondes, varname: windNorthward, kx: 220, level_type: pressure, levels: default_pressure}
-  - {instrument: sondes, varname: windVector, kx: 220, level_type: pressure, levels: default_pressure}
+  - {instrument: sondes, varname: windVector, kx: 220, level_type: pressure, levels: extended_pressure}
 
   # Pilot balloon observations
   - {instrument: pibal, varname: windEastward, kx: 221, level_type: pressure, levels: default_pressure}
