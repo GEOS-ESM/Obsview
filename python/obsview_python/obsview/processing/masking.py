@@ -7,21 +7,33 @@ from ..processing.binning import BinnedData
 
 #This mask keeps data that isn't a missing value(same as valid_mask() but for data that contains specific fill values)
 def fill_val_mask(data:ObservationData) -> np.ndarray:
+    #ODS branch (no fill values in diag file)
     if data.fill_values == None:
         qc_fill_val = -127
         fill_val = 1.0e15
         valid_mask = (
             (data.qc != qc_fill_val)
             &(data.lev < fill_val)
+            &(data.sigo > 0)
         )
+        return valid_mask
+    #IODA branch
     else:
-        valid_mask = (
-            (data.qc < np.abs(data.fill_values['qc']))                             
-            & (data.omb < np.abs(data.fill_values['omb']))
-            & (data.oma < np.abs(data.fill_values['oma']))
-            & (data.sigo < np.abs(data.fill_values['sigo']))
-        )    
-    return valid_mask
+        valid_mask = np.ones(data.obs.shape, dtype=bool)
+        ioda_req_fields = ('obs','omb', 'oma', 'sigo','qc','bias') #maybe add lat and lon
+
+        for key in ioda_req_fields:
+            fv = data.fill_values.get(key)
+            arr = getattr(data, key)
+            if fv is not None:
+                # Check both exact match and magnitude against fill value
+                valid_mask &= (arr != fv) & (np.abs(arr) < np.abs(fv))
+            # Also filter out NaNs or Infs just in case
+            valid_mask &= np.isfinite(arr)  
+
+        #Ensure observation error is positive
+        valid_mask &= (data.sigo > 0)
+        return valid_mask
 
 
 #Latitude/longitude masks

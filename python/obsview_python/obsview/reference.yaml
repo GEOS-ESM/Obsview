@@ -112,7 +112,7 @@ observations:
   - {instrument: sondes, varname: specificHumidity, kx: 120, level_type: pressure, levels: lower_trop}
   - {instrument: sondes, varname: windEastward, kx: 220, level_type: pressure, levels: default_pressure}
   - {instrument: sondes, varname: windNorthward, kx: 220, level_type: pressure, levels: default_pressure}
-  - {instrument: sondes, varname: windVector, kx: 220, level_type: pressure, levels: extended_pressure}
+  - {instrument: sondes, varname: windVector, kx: 220, level_type: pressure, levels: default_pressure}
 
   # Pilot balloon observations
   - {instrument: pibal, varname: windEastward, kx: 221, level_type: pressure, levels: default_pressure}

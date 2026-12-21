@@ -32,10 +32,10 @@ data:
 # Experiment locations
 # ------------------------------------------------------------
 experiments:
-  # - id: j54rp1
-  #   file_type: "ioda"
-  #   base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/IODA files
-  #   label: "Control"          
+  - id: j54rp1
+    file_type: "ioda"
+    base_path: /Users/ltrayano/Desktop/Obsview/Obsview/python/data/IODA files
+    label: "Control"          
 
   - id: x0054
     file_type: "ods"
@@ -52,8 +52,9 @@ experiments:
 # ------------------------------------------------------------
 selection:
   time_range:
-    start: "2025-12-31 00"
-    end:   "2026-01-01 00"
+    # start: "2025-12-31 00"
+    start: "2026-01-01 06"
+    end:   "2026-01-01 18"
     
   domain: [global]
 
@@ -70,17 +71,17 @@ selection:
     #   varname: brightnessTemperature   
     #   level: [13]
 
-    # - instrument: sondes
-    #   varname: windVector
-    #   level: [300] 
+    - instrument: sondes
+      varname: windVector
+      level: [300] 
 
     # - instrument: airs_aqua
     #   varname: brightnessTemperature
     #   level: [14]
 
-    - instrument: cosmic-2-e1
-      varname: bendingAngle
-      level: [0.5]
+    # - instrument: cosmic-2-e1
+    #   varname: bendingAngle
+    #   level: [0.5]
 
     # - instrument: sondes
     #   varname: specificHumidity
@@ -103,12 +104,12 @@ selection:
 # ------------------------------------------------------------
 plots:
   statistics:   #(4 panel plot)
-    enabled: false
+    enabled: true
     time_averaged: true       # average over the whole time_range
     log_scale_RO: true    #If enabled, x axis will be log scale for RO data (only for residuals/sigo panels)
 
   time_series:
-    enabled: true
+    enabled: false
     num_date_ticks: 16
 
   coverage_map:
@@ -134,7 +135,7 @@ plots:
 # Output settings
 # ------------------------------------------------------------
 output:
-  mode: save                  # 'save', 'show', or 'both'
+  mode: show                  # 'save', 'show', or 'both'
   save_directory: /Users/ltrayano/Desktop/Obsview/Test Figures/output
   format: png                 # png | pdf | svg
   dpi: 300

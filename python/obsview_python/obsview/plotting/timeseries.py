@@ -91,7 +91,7 @@ def plot_series(ts: TimeSeriesData,
     """
     ci = _channel_index(ts, channel)
     
-    tick_interval = cfg.plots.time_series.date_tick_interval_days
+    tick_interval = 2
     data_src = ref.get_instrument_title(obs.instrument)
     data_type = ref.get_variable_title(obs.varname)
 

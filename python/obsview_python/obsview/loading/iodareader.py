@@ -70,11 +70,12 @@ class IODAReader:
     def _load_fill_values(self, nc: Dataset, varname: str) -> dict:
     
         var_sources = {
+            "obs":  nc.groups["ObsValue"].variables[varname],
             "omb":  nc.groups["ombg"].variables[varname],
             "oma":  nc.groups["oman"].variables[varname],
             "sigo": nc.groups["EffectiveError0"].variables[varname],
             "qc":   nc.groups["EffectiveQC0"].variables[varname],
-            #"lev":  nc.variables["Channel"],
+            "bias": nc.groups["ObsBias0"].variables[varname],
             "lat": nc.groups['MetaData'].variables['latitude'],
             "lon": nc.groups['MetaData'].variables['longitude']
         }
